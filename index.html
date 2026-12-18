@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='57' fill='%230a2115' stroke='%23c9a35c' stroke-width='3'/%3E%3Ccircle cx='60' cy='63' r='31' fill='%235c1420' stroke='%23c9a35c' stroke-width='2'/%3E%3Cpath d='M45 78V50l15 17 15-17v28' fill='none' stroke='%23e8cf9a' stroke-width='6'/%3E%3Cpath d='M36 40q-2-14 12-19 6-5 12-5t12 5q14 5 12 19-6-8-14-7-5 3-10 3t-10-3q-8-1-14 7Z' fill='%23c9a35c'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/stills/station-1.jpg" fetchpriority="high">
+<title>MAISON — Pâtisserie de Paris</title>
+<meta name="description" content="Eighty-one layers of butter & patience. The Pistachio & Raspberry croissant, wrapped for Noël.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f3ead8; --ink-dim:rgba(243,234,216,.74); --gold:#c9a35c; --gold-soft:rgba(201,163,92,.55);
+  --gold-pale:#e8cf9a; --burgundy:#7a1f2b; --burgundy-deep:#4a1019; --bg:#04100b; --bg-deep:#020a06;
+  --ivory:#f3e3c2; --ivory-card:#fbf1da; --forest:#12241a; --forest-dim:rgba(18,36,26,.72);
+  --gold-dark:#96762f; --line-light:rgba(150,118,47,.32);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif; --word:"Italiana",serif;
+  --pad-x:clamp(20px,6vw,80px); --sec-y:clamp(84px,13vh,140px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:clip;max-width:100vw;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--burgundy);color:#fff}
+section{scroll-margin-top:84px}
+.kicker{font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.kicker::before,.kicker::after{content:"";display:inline-block;vertical-align:middle;width:26px;height:1px;
+  background:var(--gold-soft);margin:0 14px 3px}
+.kicker.left::before{display:none}
+.kicker.left::after{margin-right:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h2 em,h1 em{font-style:italic;color:var(--gold-pale)}
+.light h2 em{color:var(--burgundy)}
+
+/* ================= header ================= */
+header{position:fixed;top:0;left:0;right:0;width:100%;max-width:100vw;z-index:60}
+#announce{overflow:hidden;max-height:34px;transition:max-height .45s ease;
+  background:linear-gradient(90deg,var(--burgundy-deep),var(--burgundy) 50%,var(--burgundy-deep));
+  border-bottom:1px solid rgba(201,163,92,.45);text-align:center}
+#announce p{padding:8px 16px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#f0dfba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#announce i{color:var(--gold);font-style:normal;padding:0 10px}
+header.scrolled #announce{max-height:0;border-bottom-color:transparent}
+.nav-bar{width:100%;max-width:100vw;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px clamp(16px,4vw,44px);transition:background .45s ease,border-color .45s ease,padding .45s ease;
+  background:linear-gradient(180deg,rgba(2,8,5,.55),rgba(2,8,5,0));border-bottom:1px solid transparent}
+header.scrolled .nav-bar{background:rgba(3,13,9,.88);border-bottom-color:rgba(201,163,92,.28);padding-block:9px}
+.brand{display:flex;align-items:center;gap:13px;flex:none}
+.crest{display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.brand .crest{width:46px;height:46px}
+.wordmark{font-family:var(--word);font-size:25px;letter-spacing:.38em;line-height:1;color:var(--ink)}
+.wordmark small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.36em;color:var(--gold);margin-top:4px;font-weight:400}
+.head-right{display:flex;align-items:center;gap:clamp(6px,2.6vw,30px)}
+nav{display:flex;gap:clamp(14px,3vw,34px);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+nav a{position:relative;padding:12px 2px;color:var(--ink-dim);transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--gold);transition:right .35s ease}
+nav a:hover{color:var(--gold-pale)}nav a:hover::after{right:0}
+#basketBtn{position:relative;width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,16,11,.55);border:1px solid var(--gold-soft);border-radius:999px;color:var(--ink);
+  transition:border-color .3s,background .3s}
+#basketBtn:hover{border-color:var(--gold);background:rgba(122,31,43,.5)}
+#basketBtn svg{width:20px;height:20px}
+#basketCount{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:var(--burgundy);color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(232,207,154,.8);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#basketCount.show{transform:scale(1)}
+#basketCount.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.55)}}
+#basketBtn.bounce{animation:bounce .55s ease}
+@keyframes bounce{30%{transform:translateY(3px) scale(.93)}55%{transform:translateY(-4px) scale(1.06)}78%{transform:translateY(1px) scale(1)}}
+@media(max-width:760px){nav a.hide-m{display:none}
+  .brand{gap:9px;min-width:0}.wordmark{font-size:18px;letter-spacing:.3em;white-space:nowrap}
+  .wordmark small{font-size:7px;letter-spacing:.28em}
+  .brand .crest{width:40px;height:40px}
+  .nav-bar{padding:9px 14px;gap:8px}
+  nav{font-size:10px;letter-spacing:.2em}nav a{padding:10px 0}
+  .head-right{gap:12px}
+  #basketBtn{width:42px;height:42px}
+  #announce p{font-size:8.5px;letter-spacing:.2em;padding-inline:8px}
+  #announce .ann-hide{display:none}}
+
+/* ================= scroll story / hero ================= */
+#story{position:relative;height:960vh}
+#stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#010604}
+/* ambient gold light laid over video + extension alike, so both share one atmosphere */
+#glow{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 72% 54% at calc(50% + var(--mx,0px)) 40%,rgba(201,163,92,.12),transparent 65%);pointer-events:none}
+#crumbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.frame{position:absolute;inset:0}
+/* Each shot carries its own background extension: the video's own backdrop
+   (sampled edge colours + glow) continued out to the screen edges in CSS.
+   It lives inside .shot, so it crossfades in exact sync with its video.
+   The video itself is contain-sized (whole pastry, never cropped/squashed)
+   and feathered on the axis where it falls short of the screen edge, so
+   its near-black edges dissolve into the matched extension — no rectangle. */
+.shot{position:absolute;inset:0;overflow:hidden;opacity:0;background:#010604;--edge:#02120c}
+/* falloff tuned so the extension equals the sampled video edge colour
+   exactly where the feathered seam sits, then keeps darkening outward.
+   --edge is that seam colour, used by the feather overlay on .media. */
+.shot:nth-child(1),.shot:nth-child(2){--edge:#02120c;--seam:#032018;background:
+  radial-gradient(ellipse 54vmin 70vmin at calc(50% + var(--mx,0px)) 43%,#08362e 0%,#04231c 26%,#01120d 52%,#000805 78%,#000302 100%)}
+.shot:nth-child(3){--edge:#1c0305;--seam:#340709;background:
+  radial-gradient(ellipse 54vmin 70vmin at calc(50% + var(--mx,0px)) 44%,#571216 0%,#3d0a0e 26%,#2a0507 52%,#120001 76%,#050000 100%)}
+.shot:nth-child(4){--edge:#120403;--seam:#200806;background:
+  radial-gradient(ellipse 54vmin 70vmin at calc(50% + var(--mx,0px)) 44%,#3d100e 0%,#270a08 26%,#180605 52%,#0c0302 76%,#040201 100%)}
+.shot:nth-child(5){--edge:#04100a;--seam:#082012;background:
+  linear-gradient(0deg,rgba(40,36,29,.4),transparent 30%),
+  radial-gradient(ellipse 54vmin 70vmin at calc(50% + var(--mx,0px)) 41%,#143a28 0%,#0b2819 26%,#05130c 52%,#020a06 78%,#010403 100%)}
+.shot:nth-child(6){--edge:#040a07;--seam:#0a140e;background:
+  linear-gradient(0deg,rgba(54,43,32,.45),transparent 34%),
+  radial-gradient(ellipse 54vmin 70vmin at calc(50% + var(--mx,0px)) 43%,#14231a 0%,#0d1811 26%,#060d09 52%,#030605 78%,#010302 100%)}
+/* Layer order inside each shot, bottom to top:
+     1. .shot background — the station's background extension (edge-blend)
+     2. <video> — always opacity 1, so its surface is created and painting
+        from load (an opacity:0 video may never paint in Android WebView)
+     3. img.base — a plain JPEG still, ALWAYS opacity 1 with no state
+        dependency, covering the video (and any native play overlay the
+        WebView tries to paint on it) until JS has verified a real video
+        frame, when .painted fades the still out and the video shows.
+     4. .media::after — feather overlay dissolving the media edges into
+        the extension colour. A gradient overlay, NOT a CSS mask: masks
+        on the media were part of the empty-hero failure on Android.
+   Sizing is explicit width AND height with vh fallbacks before dvh —
+   no aspect-ratio, no dvh-only declaration — so the box cannot collapse
+   in an older WebView. The box is exactly 9/16 like every video, so
+   object-fit:cover crops nothing of the video; the 4:5 still fills the
+   same box. */
+.shot .media{position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%) translate(var(--mx,0px),var(--my,0px)) scale(var(--ms,1));
+  width:min(100vw,56.25vh);width:min(100vw,56.25dvh);
+  height:min(177.78vw,100vh);height:min(177.78vw,100dvh)}
+.shot .media video,.shot .media img.base{position:absolute;left:0;top:0;display:block;
+  width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:50% 50%;background:transparent;pointer-events:none}
+.shot .media video{z-index:1;opacity:1}
+.shot .media img.base{z-index:2;opacity:1;transition:opacity .45s ease}
+.shot.painted .media img.base{opacity:0}
+.shot .media::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none}
+/* hero shot visible before JS runs, so the croissant paints with the page */
+#shots .shot:first-child{opacity:1;visibility:visible}
+/* Never show native media UI: no controls bar, no big overlay play button,
+   no start-playback glyph — on Android Chrome/WebView or desktop. The
+   poster attribute (same JPEG still) also replaces Android WebView's
+   default video poster, which is the giant play triangle — and the base
+   <img> sits over the video regardless, so the overlay can never show. */
+.shot video::-webkit-media-controls,
+.shot video::-webkit-media-controls-enclosure,
+.shot video::-webkit-media-controls-panel,
+.shot video::-webkit-media-controls-overlay-play-button,
+.shot video::-webkit-media-controls-start-playback-button,
+.shot video::-webkit-media-controls-play-button,
+.shot video::-webkit-media-controls-timeline,
+.shot video::-webkit-media-controls-current-time-display,
+.shot video::-webkit-media-controls-time-remaining-display,
+.shot video::-webkit-media-controls-mute-button,
+.shot video::-webkit-media-controls-volume-slider,
+.shot video::-webkit-media-controls-fullscreen-button,
+.shot video::-webkit-media-controls-picture-in-picture-button{display:none!important;
+  -webkit-appearance:none;appearance:none;opacity:0!important;pointer-events:none!important}
+/* taller than 9:16 (phones): media spans the width, feather top + bottom
+   into the extension colour so no rectangle edge is visible */
+@media(max-aspect-ratio:9/16){
+  .shot .media::after{background:linear-gradient(180deg,var(--edge) 0,transparent 4.5%,transparent 95.5%,var(--edge) 100%)}
+}
+/* wider than 9:16 (desktop): media spans the height, feather left + right */
+@media(min-aspect-ratio:9/16){
+  /* desktop only: alpha-fade the media itself into the extension
+     (no colour band). Mobile keeps the gradient overlay — masks on
+     the media were part of the Android empty-hero failure. */
+  .shot .media{-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+  .shot .media::after{display:none}
+}
+#vignette{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 115% 95% at 50% 42%,transparent 62%,rgba(0,0,0,.4) 100%)}
+#scrim{position:absolute;inset:auto 0 0 0;height:40dvh;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(2,8,5,.55) 55%,rgba(2,8,5,.92))}
+#scrim-top{position:absolute;inset:0 0 auto 0;height:22dvh;z-index:4;pointer-events:none;
+  background:linear-gradient(0deg,transparent,rgba(2,8,5,.62))}
+.panel{position:absolute;z-index:7;left:0;right:0;bottom:0;text-align:center;opacity:0;pointer-events:none;
+  padding:0 26px calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));will-change:opacity}
+.panel .kicker{margin-bottom:11px}
+.panel h1,.panel h2{line-height:1.07;font-size:clamp(34px,4.4vw,54px);font-weight:400}
+/* Masked line-rise, as on the Gangus Garage Spectre film: each headline
+   line sits in an overflow-hidden mask and rises up out of it as you
+   scroll (later lines travel further), then keeps rising out on exit.
+   Mask padding + negative margins keep serif descenders and italic
+   overhangs from being clipped at rest. */
+.panel .line{display:block;overflow:hidden;padding:.09em .12em .15em;margin:-.09em -.12em -.15em}
+.panel .rise{display:block;will-change:transform;text-shadow:0 2px 26px rgba(0,0,0,.7)}
+/* every layer of writing gets its own mask — kicker, headline lines,
+   the short line, price and buttons rise one after another, layered,
+   exactly the Gangus Spectre entrance. Roomier masks for the small
+   layers so glows, descenders and button rings are never clipped. */
+.panel .line-sm{padding:10px 14px 12px;margin:-10px -14px -12px}
+.panel .line-kicker{margin-bottom:2px}
+.panel .line-kicker .kicker{margin-bottom:0}
+.panel .line-p{margin-top:6px}
+.panel .line-price{margin-top:4px}
+.panel .line-cta{margin-top:8px}
+.panel .line-cta .cta-row{margin-top:0}
+.panel .line-price .price-line{margin-top:0}
+.panel p{margin:0 auto;max-width:34ch;font-size:15px;line-height:1.55;color:var(--ink-dim);text-shadow:0 1px 14px rgba(0,0,0,.85)}
+.panel.live{pointer-events:auto}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:19px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 32px;
+  border:1px solid var(--gold-soft);border-radius:999px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--ink);background:rgba(4,16,11,.5);transition:background .35s,color .35s,border-color .35s,transform .2s}
+.cta:hover,.cta:focus-visible{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.cta.solid{background:var(--burgundy);border-color:rgba(232,207,154,.6);color:#fff}
+.cta.solid:hover{background:#932636}
+.cta:active{transform:scale(.97)}
+.price-line{margin-top:10px;font-family:var(--serif);font-size:23px;color:var(--gold-pale)}
+.price-line span{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-left:12px}
+
+/* opening logo lockup: crest + wordmark in the clear space above the
+   pastry; JS fades it in with the first panel and out as station two
+   approaches, so it never covers the subject or the writing */
+#heroLogo{position:absolute;z-index:7;top:clamp(112px,14.5dvh,136px);left:50%;
+  transform:translateX(-50%);display:flex;align-items:center;gap:16px;
+  pointer-events:none;opacity:0;will-change:opacity,transform;text-align:left}
+#heroLogo .crest{width:clamp(66px,10.5dvh,94px);height:clamp(66px,10.5dvh,94px)}
+.hero-word{font-family:var(--word);font-size:clamp(27px,4.2dvh,38px);letter-spacing:.4em;line-height:1;
+  color:var(--ink);text-shadow:0 2px 22px rgba(0,0,0,.8);white-space:nowrap}
+.hero-rule{height:1px;margin:9px 2px 8px;background:linear-gradient(90deg,var(--gold),rgba(201,163,92,.12))}
+.hero-sub{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-pale);
+  text-shadow:0 1px 12px rgba(0,0,0,.85);white-space:nowrap}
+@media(max-width:899px){
+  #heroLogo{top:clamp(104px,13dvh,122px);gap:13px}
+  #heroLogo .crest{width:clamp(60px,9.5dvh,80px);height:clamp(60px,9.5dvh,80px)}
+  .hero-word{font-size:clamp(24px,3.6dvh,31px)}
+  .hero-sub{font-size:8px;letter-spacing:.36em}
+}
+@media(max-height:700px){
+  #heroLogo{top:100px}
+  #heroLogo .crest{width:56px;height:56px}
+  .hero-word{font-size:22px}
+  .hero-rule{margin:6px 2px 5px}
+}
+
+/* chapter / progress / cue */
+/* Station navigation: glass bubbles down the side, one per station,
+   with an arrow at each end. Tap a bubble or an arrow to travel to
+   that station; scrolling moves the same highlight. Small and
+   translucent so it never covers the pastry or the writing. */
+#stationNav{position:absolute;z-index:9;right:14px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:12px 7px;border-radius:999px;
+  background:rgba(3,13,9,.46);border:1px solid rgba(201,163,92,.38);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#rail{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}
+/* the thread the station bubbles hang on */
+#rail::before{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:1px;
+  transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(201,163,92,.45) 18%,rgba(201,163,92,.45) 82%,transparent)}
+#rail button{position:relative;width:42px;height:42px;min-height:42px;padding:0;border:0;
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent}
+#rail button i{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:999px;font-style:normal;
+  font-family:var(--serif);font-size:14px;line-height:1;color:var(--ink-dim);
+  background:rgba(4,16,11,.72);border:1px solid rgba(201,163,92,.45);
+  transition:all .45s cubic-bezier(.3,1.2,.4,1)}
+#rail button:hover i,#rail button:focus-visible i{border-color:var(--gold);color:var(--gold-pale)}
+#rail button.on i{width:37px;height:37px;background:var(--burgundy);
+  border-color:var(--gold);color:var(--gold-pale);font-size:17px;
+  box-shadow:0 0 0 4px rgba(201,163,92,.18),0 6px 18px rgba(0,0,0,.55)}
+#rail button:active i{transform:scale(.88)}
+/* name of the station you are on, floating beside its bubble (desktop;
+   on the phone the chapter line already names it, so nothing covers
+   the pastry) */
+.rail-label{position:absolute;right:50px;top:50%;transform:translate(6px,-50%);white-space:nowrap;
+  padding:7px 14px;border-radius:999px;pointer-events:none;
+  background:rgba(3,13,9,.66);border:1px solid rgba(201,163,92,.4);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-pale);
+  opacity:0;transition:opacity .4s ease,transform .4s ease}
+#rail button.on .rail-label{opacity:1;transform:translate(0,-50%)}
+.station-arrow{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;
+  border:1px solid rgba(201,163,92,.5);color:var(--gold-pale);
+  background:rgba(4,16,11,.6);display:flex;align-items:center;justify-content:center;
+  transition:background .3s,border-color .3s,opacity .3s,transform .15s;
+  -webkit-tap-highlight-color:transparent}
+.station-arrow svg{width:18px;height:18px;display:block}
+/* the continue arrow: solid burgundy, gently breathing, unmissable */
+#stationNext{background:var(--burgundy);border-color:rgba(232,207,154,.75);color:#fff;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);animation:arrowBreathe 2.6s ease-in-out infinite}
+@keyframes arrowBreathe{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 0 rgba(201,163,92,.45)}
+  50%{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 9px rgba(201,163,92,0)}}
+.station-arrow:hover,.station-arrow:focus-visible{background:rgba(122,31,43,.85);border-color:var(--gold)}
+#stationNext:hover,#stationNext:focus-visible{background:#932636}
+.station-arrow:active{transform:scale(.92)}
+.station-arrow[disabled]{opacity:.3;pointer-events:none}
+.nav-cap{font-size:8.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(243,234,216,.66);
+  margin-top:-2px;padding-left:.34em}
+#stationNav button:focus-visible{outline:2px solid var(--gold-pale);outline-offset:2px}
+#chapter{position:absolute;z-index:8;left:20px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(243,234,216,.6)}
+#progress{position:absolute;z-index:8;left:0;right:0;bottom:0;height:2px;background:rgba(201,163,92,.16)}
+#progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-pale));transform-origin:left;transform:scaleX(0)}
+#cue{position:absolute;z-index:8;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%);text-align:center;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--ink-dim);transition:opacity .5s}
+#cue::after{content:"";display:block;width:1px;height:32px;margin:9px auto 0;
+  background:linear-gradient(180deg,var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+@media(min-width:900px){
+  #scrim{inset:0;height:auto;
+    background:linear-gradient(90deg,rgba(2,8,5,.84),rgba(2,8,5,.52) 38%,transparent 68%)}
+  .panel{left:clamp(44px,6.5vw,104px);right:auto;bottom:auto;top:50%;transform:translateY(-50%);
+    width:min(32vw,480px);text-align:left;padding:0}
+  .panel p{margin-left:0}
+  .panel .kicker::before{display:none}
+  .panel .kicker::after{margin-right:0}
+  .cta-row{justify-content:flex-start}
+  #glow{background:radial-gradient(ellipse 52% 62% at 50% 46%,rgba(201,163,92,.13),transparent 65%)}
+  #chapter{left:auto;right:48px;bottom:30px}
+  #cue{left:clamp(44px,6.5vw,104px);transform:none;text-align:left;bottom:30px}
+  #cue::after{margin:9px 0 0 2px}
+  #stationNav{right:26px}
+}
+@media(max-width:899px){
+  .panel{padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .panel h1,.panel h2{font-size:clamp(29px,8vw,37px)}
+  #cue{display:none}
+  .cta{white-space:nowrap;letter-spacing:.24em}
+  .panel p{font-size:14.5px;max-width:38ch}
+  .panel .kicker{font-size:9.5px;letter-spacing:.36em}
+  #chapter{left:14px;bottom:auto;top:118px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px}
+  /* bubbles + arrows nicely down the right side, big enough to tap;
+     the writing keeps clear of them and sits under the pastry */
+  #stationNav{right:9px;padding:10px 5px;gap:5px}
+  #rail button{width:40px;height:40px;min-height:40px}
+  #rail button i{width:29px;height:29px;font-size:13.5px}
+  #rail button.on i{width:35px;height:35px;font-size:16px}
+  .rail-label{display:none}
+  .station-arrow{width:42px;height:42px;min-height:42px}
+  .panel{padding-inline:22px 70px}
+  .cta{padding:12px 24px;min-height:45px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="crestGreen" cx="35%" cy="28%" r="85%">
+<stop offset="0%" stop-color="#1d4230"/><stop offset="55%" stop-color="#0a2115"/><stop offset="100%" stop-color="#04120b"/>
+</radialGradient>
+<radialGradient id="crestBurgundy" cx="38%" cy="30%" r="85%">
+<stop offset="0%" stop-color="#8c2736"/><stop offset="60%" stop-color="#5c1420"/><stop offset="100%" stop-color="#380a12"/>
+</radialGradient>
+<linearGradient id="crestGold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#f2dda6"/><stop offset="52%" stop-color="#c9a35c"/><stop offset="100%" stop-color="#96762f"/>
+</linearGradient>
+<symbol id="maison-crest" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="57.5" fill="url(#crestGreen)" stroke="url(#crestGold)" stroke-width="1.8"/>
+<circle cx="60" cy="60" r="53.5" fill="none" stroke="#c9a35c" stroke-width=".7" opacity=".75"/>
+<circle cx="60" cy="60" r="50.5" fill="none" stroke="#8a2432" stroke-width="1.6" opacity=".85"/>
+<circle cx="9.5" cy="60" r="1.7" fill="#c9a35c"/><circle cx="110.5" cy="60" r="1.7" fill="#c9a35c"/>
+<path d="M40.3 97.1A42 42 0 0 1 23.6 39" fill="none" stroke="#c9a35c" stroke-width="1.4"/>
+<path d="M79.7 97.1A42 42 0 0 0 96.4 39" fill="none" stroke="#c9a35c" stroke-width="1.4"/>
+<g fill="url(#crestGold)" stroke="#6e551f" stroke-width=".4" opacity=".95"><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(41.5 94.9) rotate(170)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(78.5 94.9) rotate(10)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(32.9 88.7) rotate(185)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(87.1 88.7) rotate(-5)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(26.3 80.5) rotate(201)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(93.7 80.5) rotate(-21)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(22 70.9) rotate(216)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(98 70.9) rotate(-36)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(20.5 60.5) rotate(231)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(99.5 60.5) rotate(-51)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(21.8 50) rotate(247)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(98.2 50) rotate(-67)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(25.8 40.3) rotate(262)"/><path d="M0 0Q4.6-3.2 11 0Q4.6 3.2 0 0Z" transform="translate(94.2 40.3) rotate(-82)"/></g>
+<circle cx="60" cy="63" r="31" fill="url(#crestBurgundy)" stroke="url(#crestGold)" stroke-width="1.3"/>
+<circle cx="60" cy="63" r="28.2" fill="none" stroke="#e8cf9a" stroke-width=".6" opacity=".55"/>
+<path d="M36 40Q34 26 48 21Q54 16 60 16Q66 16 72 21Q86 26 84 40Q78 32 70 33Q65 36 60 36Q55 36 50 33Q42 32 36 40Z" fill="url(#crestGold)" stroke="#7a5c22" stroke-width=".8"/>
+<path d="M49 20.5Q51 27 50.5 33.5M71 20.5Q69 27 69.5 33.5M55 17.5Q56 26 55.5 34.5M65 17.5Q64 26 64.5 34.5" fill="none" stroke="#6b4a1a" stroke-width="1.5"/>
+<path d="M44 27Q52 20 60 19.5" fill="none" stroke="#f6e3b0" stroke-width="1.4" opacity=".7"/>
+<path d="M45 78V50L60 67L75 50V78" fill="none" stroke="url(#crestGold)" stroke-width="4.6" stroke-linejoin="miter"/>
+<path d="M40.5 50H49.5M70.5 50H79.5M40.5 78H49.5M70.5 78H79.5" stroke="url(#crestGold)" stroke-width="2.4"/>
+<path d="M60 82.5L64 87L60 91.5L56 87Z" fill="#a62b3c" stroke="#e8cf9a" stroke-width=".9"/>
+<path d="M60 99.5L47.5 93.5Q45.5 102.5 54 104.5Z" fill="#7a1f2b" stroke="#c9a35c" stroke-width=".9"/>
+<path d="M60 99.5L72.5 93.5Q74.5 102.5 66 104.5Z" fill="#7a1f2b" stroke="#c9a35c" stroke-width=".9"/>
+<circle cx="60" cy="100" r="3.3" fill="url(#crestGold)" stroke="#7a5c22" stroke-width=".7"/>
+</symbol>
+</defs>
+</svg>
+<style>
+/* ================= shared sections ================= */
+section.block{position:relative;padding:var(--sec-y) var(--pad-x)}
+.sec-head{text-align:center;max-width:760px;margin:0 auto clamp(44px,7vh,72px)}
+.sec-head h2{font-size:clamp(36px,6vw,58px);line-height:1.1;margin-top:18px;text-wrap:balance}
+.sec-head p{margin:20px auto 0;max-width:52ch;font-size:15.5px;line-height:1.75;color:var(--ink-dim)}
+.light{background:linear-gradient(180deg,#f6e8cb,var(--ivory) 55%,#ecd8ae);color:var(--forest)}
+.light .kicker{color:var(--gold-dark)}
+.light .kicker::before,.light .kicker::after{background:var(--line-light)}
+.light .sec-head p{color:var(--forest-dim)}
+.ornament{display:flex;align-items:center;gap:16px;max-width:340px;margin:26px auto 0;color:var(--gold);font-size:11px}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
+.ornament::after{background:linear-gradient(90deg,var(--gold-soft),transparent)}
+.light .ornament{color:var(--gold-dark)}
+.ornament .crest{width:48px;height:48px;filter:drop-shadow(0 8px 18px rgba(58,42,14,.28))}
+.pack-seal{position:absolute;top:16px;right:16px;width:66px;height:66px;z-index:2;transform:rotate(7deg)}
+.frame-img{position:relative;border:1px solid rgba(201,163,92,.4);padding:10px;background:rgba(201,163,92,.05)}
+.frame-img img{width:100%;height:100%;object-fit:cover}
+.frame-img::after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,163,92,.28);pointer-events:none}
+.light .frame-img{border-color:var(--line-light);background:rgba(251,241,218,.55)}
+.caption{margin-top:16px;text-align:center;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-dim)}
+.light .caption{color:var(--forest-dim)}
+
+/* marquee */
+.banner-band{background:linear-gradient(180deg,#641824,var(--burgundy) 45%,var(--burgundy-deep));
+  border-block:1px solid rgba(201,163,92,.5);overflow:hidden;padding:16px 0}
+.marquee{display:flex;width:max-content;animation:marq 44s linear infinite}
+.marquee span{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#f0dfba;padding:0 8px;white-space:nowrap}
+.marquee em{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.06em;text-transform:none;color:var(--gold-pale)}
+.marquee i{color:var(--gold);font-style:normal;padding:0 16px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* product cards — twelve distinct pastries */
+.cards{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,32px)}
+.card{display:flex;flex-direction:column;background:var(--ivory-card);border:1px solid var(--line-light);
+  padding:14px 14px 28px;text-align:center;box-shadow:0 14px 34px rgba(58,42,14,.1);
+  transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease}
+.card:hover{transform:translateY(-7px);border-color:rgba(150,118,47,.6);box-shadow:0 30px 50px rgba(58,42,14,.18)}
+.card .ph{overflow:hidden}
+.card .ph img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .9s ease}
+.card:hover .ph img{transform:scale(1.05)}
+.card-tag{margin-top:22px;font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold-dark);font-weight:500}
+.card h3{margin-top:10px;font-size:clamp(23px,2.6vw,29px);line-height:1.18;font-weight:500;color:var(--forest)}
+.card p{margin:11px auto 0;max-width:32ch;font-size:13.5px;line-height:1.7;color:var(--forest-dim)}
+.card .notes{margin-top:14px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(18,36,26,.68);line-height:2}
+.card-foot{margin-top:auto;padding-top:20px}
+.card .p{font-family:var(--serif);font-size:26px;color:var(--burgundy)}
+.add-btn{margin-top:15px;padding:14px 30px;border-radius:999px;border:1px solid rgba(122,31,43,.55);
+  background:transparent;color:var(--burgundy);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;
+  transition:background .3s,color .3s,border-color .3s,transform .15s}
+.add-btn:hover,.add-btn:focus-visible{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.add-btn:active{transform:scale(.96)}
+.add-btn.added{background:var(--gold);border-color:var(--gold);color:#1c1206}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .cards{gap:14px}
+  .card{padding:10px 10px 20px}
+  .card-tag{margin-top:16px;font-size:8.5px;letter-spacing:.3em}
+  .card h3{font-size:19px}
+  .card p{font-size:12px;line-height:1.6}
+  .card .notes{display:none}
+  .card .p{font-size:22px}
+  .add-btn{padding:12px 16px;letter-spacing:.2em;font-size:9.5px}
+}
+
+/* craft */
+#craft{background:radial-gradient(ellipse 70% 50% at 12% 8%,rgba(201,163,92,.1),transparent 60%),
+  linear-gradient(180deg,var(--bg),#061a10 55%,var(--bg-deep))}
+.split{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px);align-items:center}
+.split+.split{margin-top:clamp(64px,10vh,110px)}
+.split .frame-img img{aspect-ratio:4/3.4}
+.sec-h{margin-top:18px;font-size:clamp(34px,5vw,52px);line-height:1.12;text-wrap:balance}
+.body-copy{margin-top:22px;display:grid;gap:16px;font-size:15.5px;line-height:1.8;color:var(--ink-dim);max-width:52ch}
+.steps{margin-top:38px;border-top:1px solid rgba(201,163,92,.3)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 2px;border-bottom:1px solid rgba(201,163,92,.18);align-items:baseline}
+.step b{font-family:var(--serif);font-weight:400;font-style:italic;font-size:30px;color:var(--gold)}
+.step h3{font-size:23px;font-weight:500}
+.step p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--ink-dim);max-width:44ch}
+.stats{display:flex;gap:clamp(26px,4.5vw,56px);flex-wrap:wrap;margin-top:40px}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:42px;color:var(--gold-pale);line-height:1}
+.stat span{display:block;margin-top:9px;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim)}
+.menu-list{margin-top:34px;border-top:1px solid rgba(201,163,92,.3)}
+.menu-list li{list-style:none;display:flex;align-items:baseline;gap:14px;padding:17px 2px;border-bottom:1px solid rgba(201,163,92,.16)}
+.menu-list .n{font-family:var(--serif);font-size:21px;font-weight:500;white-space:nowrap}
+.menu-list .dots{flex:1;border-bottom:1px dotted rgba(201,163,92,.5);transform:translateY(-4px)}
+.menu-list .o{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);text-align:right}
+@media(max-width:880px){.split{grid-template-columns:minmax(0,1fr)}.split .flip{order:-1}
+  .menu-list .n{font-size:18px;white-space:normal}}
+
+/* atelier full-bleed */
+#atelier{position:relative;padding:0}
+#atelier .bleed{height:clamp(520px,88vh,820px)}
+#atelier .bleed img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+#atelier .veil{position:absolute;inset:0;display:flex;align-items:flex-end;
+  background:linear-gradient(180deg,rgba(2,8,5,.18),transparent 34%,rgba(2,8,5,.72) 88%)}
+.atelier-panel{margin:0 var(--pad-x) clamp(36px,6vh,64px);max-width:560px;padding:clamp(28px,4vw,44px);
+  background:rgba(3,14,9,.86);border:1px solid rgba(201,163,92,.45);box-shadow:0 34px 60px rgba(0,0,0,.5)}
+.atelier-panel h2{margin-top:16px;font-size:clamp(32px,4.6vw,48px);line-height:1.12}
+.atelier-panel p{margin-top:18px;font-size:15px;line-height:1.8;color:var(--ink-dim)}
+.atelier-panel .sig{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold)}
+@media(max-width:640px){#atelier .bleed{height:480px}.atelier-panel{margin-inline:16px;padding:26px 22px}}
+
+/* cadeaux */
+#cadeaux{background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(122,31,43,.3),transparent 62%),
+  linear-gradient(180deg,var(--bg-deep),#071a10 60%,var(--bg))}
+.coffret-list{margin-top:36px;border-top:1px solid rgba(201,163,92,.32)}
+.coffret{display:flex;align-items:center;gap:20px;padding:26px 2px;border-bottom:1px solid rgba(201,163,92,.18)}
+.coffret .info{flex:1;min-width:0}
+.coffret .tag{font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.coffret h3{margin-top:7px;font-size:26px;font-weight:500}
+.coffret p{margin-top:6px;font-size:13.5px;line-height:1.65;color:var(--ink-dim);max-width:40ch}
+.coffret .buy{text-align:center;flex:none}
+.coffret .p{font-family:var(--serif);font-size:27px;color:var(--gold-pale)}
+.coffret .add-btn{margin-top:10px;border-color:var(--gold-soft);color:var(--ink);padding:13px 24px}
+.coffret .add-btn:hover{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.coffret .add-btn.added{background:var(--gold);border-color:var(--gold);color:#1c1206}
+@media(max-width:560px){.coffret{gap:14px}.coffret h3{font-size:22px}.coffret .add-btn{padding:12px 16px;letter-spacing:.2em}}
+
+/* press */
+.quotes{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.quote{padding:10px clamp(20px,3.4vw,44px);text-align:center}
+.quote+.quote{border-left:1px solid var(--line-light)}
+.quote .stars{color:var(--gold-dark);letter-spacing:.5em;font-size:12px}
+.quote blockquote{margin-top:20px;font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.4vw,26px);line-height:1.45;color:var(--forest)}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-dark)}
+@media(max-width:820px){.quotes{grid-template-columns:1fr;gap:40px}.quote+.quote{border-left:0;border-top:1px solid var(--line-light);padding-top:40px}}
+
+/* reserve */
+#reserve{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(122,31,43,.24),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg-deep))}
+.reserve-grid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
+.reserve-grid .frame-img img{aspect-ratio:4/5;object-position:50% 40%}
+.order h2{font-size:clamp(34px,5vw,52px);line-height:1.1;margin-top:16px}
+.order .sub{margin-top:18px;color:var(--ink-dim);line-height:1.75;font-size:15.5px;max-width:42ch}
+.qty-row{display:flex;align-items:center;gap:22px;margin-top:36px;flex-wrap:wrap}
+.qty-row .lbl{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.stepper{display:flex;align-items:center;border:1px solid rgba(201,163,92,.45);border-radius:999px;overflow:hidden}
+.stepper button{width:50px;height:50px;background:none;border:0;color:var(--ink);font-size:21px;font-weight:300}
+.stepper button:active{background:rgba(201,163,92,.18)}
+.stepper output{min-width:38px;text-align:center;font-family:var(--serif);font-size:23px}
+.total{margin-left:auto;text-align:right}
+.total small{display:block;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-dim)}
+.total b{font-family:var(--serif);font-weight:500;font-size:34px;color:var(--gold-pale)}
+#reserveBtn{margin-top:32px;width:100%;padding:19px;border:1px solid rgba(232,207,154,.6);border-radius:999px;
+  background:var(--burgundy);color:#fff;font-size:12px;letter-spacing:.36em;text-transform:uppercase;
+  transition:filter .3s,transform .2s}
+#reserveBtn:hover{filter:brightness(1.2)}#reserveBtn:active{transform:scale(.985)}
+.fine{margin-top:18px;font-size:12.5px;color:var(--ink-dim);line-height:1.75;text-align:center}
+#confirm{display:none;text-align:center;padding:14px 0 6px}
+#confirm .crest{width:80px;height:80px;margin:0 auto 22px}
+#confirm h3{font-size:34px}
+#confirm p{margin-top:14px;color:var(--ink-dim);line-height:1.8;font-size:14.5px}
+#again{margin-top:18px;background:none;border:0;color:var(--gold);font-size:11px;letter-spacing:.32em;text-transform:uppercase;padding:12px}
+#viewBasket{border-color:var(--gold-soft);color:var(--ink)}
+#viewBasket:hover{background:var(--burgundy);color:#fff}
+@media(max-width:760px){.reserve-grid{grid-template-columns:1fr}.reserve-grid .frame-img img{aspect-ratio:5/4}}
+
+/* visit + newsletter */
+#visit{background:linear-gradient(180deg,var(--bg-deep),#061a10)}
+.visit-grid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px)}
+.visit-grid>*,.split>*,.reserve-grid>*,.cards>*{min-width:0}
+.hours{margin-top:30px;border-top:1px solid rgba(201,163,92,.3)}
+.hours li{list-style:none;display:flex;align-items:baseline;gap:14px;padding:15px 2px;border-bottom:1px solid rgba(201,163,92,.16);font-size:14.5px}
+.hours .d{letter-spacing:.14em;text-transform:uppercase;font-size:11.5px;color:var(--ink)}
+.hours .dots{flex:1;border-bottom:1px dotted rgba(201,163,92,.45);transform:translateY(-4px)}
+.hours .h{font-family:var(--serif);font-size:19px;color:var(--gold-pale)}
+.addr-line{margin-top:26px;font-size:15px;line-height:1.85;color:var(--ink-dim)}
+.addr-line b{color:var(--ink);font-weight:400}
+.news p{margin-top:20px;font-size:15px;line-height:1.8;color:var(--ink-dim);max-width:44ch}
+#newsForm{margin-top:30px;max-width:100%;display:flex;border:1px solid rgba(201,163,92,.5);border-radius:999px;overflow:hidden;background:rgba(2,10,6,.55)}
+#newsForm input{flex:1 1 auto;width:100%;min-width:0;background:none;border:0;padding:16px 22px;color:var(--ink);
+  font-family:var(--sans);font-size:15px;font-weight:300;outline:none}
+#newsForm input::placeholder{color:rgba(243,234,216,.45);letter-spacing:.06em}
+#newsForm button{flex:none;border:0;background:var(--burgundy);color:#fff;padding:0 30px;
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;transition:filter .3s}
+#newsForm button:hover{filter:brightness(1.2)}
+#newsMsg{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--gold-pale);min-height:22px}
+#newsMsg.err{color:#e79aa4}
+@media(max-width:820px){.visit-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{padding:clamp(64px,9vh,96px) var(--pad-x) calc(42px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  text-align:center;border-top:1px solid rgba(201,163,92,.2);
+  background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(122,31,43,.18),transparent 60%),var(--bg-deep)}
+footer .crest{width:96px;height:96px;margin:0 auto}
+footer .fm{margin-top:20px;font-family:var(--word);font-size:32px;letter-spacing:.42em;padding-left:.42em}
+.foot-sub{margin-top:9px;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.foot-grid{max-width:980px;margin:52px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;text-align:center}
+.foot-grid h4{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.foot-grid p{margin-top:16px;font-size:13.5px;line-height:2.05;color:var(--ink-dim)}
+.foot-grid a{transition:color .3s}.foot-grid a:hover{color:var(--gold-pale)}
+footer .tiny{margin-top:56px;padding-top:28px;border-top:1px solid rgba(201,163,92,.16);
+  font-size:10.5px;letter-spacing:.26em;color:rgba(243,234,216,.42);text-transform:uppercase;line-height:2.1}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.foot-grid{grid-template-columns:1fr;gap:28px}}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .95s ease,transform .95s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* basket drawer */
+#scrimBasket{position:fixed;inset:0;background:rgba(1,5,3,.7);opacity:0;pointer-events:none;transition:opacity .35s;z-index:88}
+#scrimBasket.open{opacity:1;pointer-events:auto}
+#drawer{visibility:hidden;position:fixed;top:0;right:0;height:100dvh;width:min(410px,94vw);z-index:90;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#081c12,#03100a 60%,var(--bg-deep));border-left:1px solid rgba(201,163,92,.45);
+  transform:translateX(103%);transition:transform .52s cubic-bezier(.22,.9,.28,1);box-shadow:-30px 0 60px rgba(0,0,0,.55)}
+#drawer.open{transform:none;visibility:visible}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;padding:26px 26px 20px;border-bottom:1px solid rgba(201,163,92,.25)}
+.drawer-kicker{font-size:9.5px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+.drawer-head h3{margin-top:8px;font-size:32px}
+#drawerClose{width:44px;height:44px;background:none;border:1px solid rgba(201,163,92,.4);border-radius:50%;color:var(--ink);font-size:15px;transition:background .3s}
+#drawerClose:hover{background:rgba(122,31,43,.5)}
+#drawerBody{flex:1;overflow-y:auto;padding:8px 26px}
+#drawerEmpty{text-align:center;padding:60px 10px}
+#drawerEmpty .crest{width:78px;height:78px;margin:0 auto}
+#drawerEmpty p{margin-top:22px;font-family:var(--serif);font-size:22px;line-height:1.5;color:var(--ink-dim)}
+.bitem{display:flex;gap:16px;align-items:center;padding:19px 0;border-bottom:1px solid rgba(201,163,92,.15)}
+.bitem img{width:58px;height:72px;object-fit:cover;border:1px solid rgba(201,163,92,.35);flex:none}
+.bitem h4{font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.25}
+.bitem .unit{margin-top:4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.bqty{display:flex;align-items:center;gap:12px;margin-top:10px}
+.bqty button{width:32px;height:32px;min-height:32px;border-radius:50%;border:1px solid rgba(201,163,92,.45);background:none;color:var(--ink);font-size:16px;line-height:1}
+.bqty button:active{background:rgba(201,163,92,.2)}
+.bqty b{font-family:var(--serif);font-size:17px;min-width:16px;text-align:center}
+.bitem .line{margin-left:auto;text-align:right}
+.bitem .line b{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--gold-pale)}
+.bitem .remove{display:block;margin:7px 0 0 auto;background:none;border:0;color:rgba(243,234,216,.55);
+  font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;padding:6px 0;min-height:0}
+.bitem .remove:hover{color:#e79aa4}
+.drawer-foot{padding:22px 26px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid rgba(201,163,92,.25)}
+.row-between{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);padding:5px 0}
+.row-between .val{font-family:var(--serif);font-size:19px;letter-spacing:0;color:var(--ink)}
+.row-between.grand{margin-top:8px;padding-top:14px;border-top:1px solid rgba(201,163,92,.22)}
+.row-between.grand b{font-family:var(--serif);font-size:32px;letter-spacing:0;color:var(--gold-pale);font-weight:500}
+.drawer-note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--ink-dim)}
+#checkoutBtn{margin-top:20px;width:100%;padding:18px;border:1px solid rgba(232,207,154,.6);border-radius:999px;background:var(--burgundy);
+  color:#fff;font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;transition:filter .3s,transform .15s}
+#checkoutBtn:hover{filter:brightness(1.2)}#checkoutBtn:active{transform:scale(.985)}
+#checkoutDone{flex:1;text-align:center;padding:70px 32px}
+#checkoutDone .crest{width:84px;height:84px;margin:0 auto}
+#checkoutDone h3{margin-top:24px;font-size:33px}
+#checkoutDone p{margin-top:15px;font-size:14.5px;line-height:1.8;color:var(--ink-dim)}
+#doneClose{border-color:var(--gold-soft);color:var(--ink)}
+#doneClose:hover{background:var(--burgundy);color:#fff}
+.fly{position:fixed;z-index:120;pointer-events:none;object-fit:cover;margin:0;
+  border:1px solid rgba(201,163,92,.65);box-shadow:0 26px 54px rgba(0,0,0,.6);will-change:transform,opacity}
+.spark{position:fixed;z-index:121;width:5px;height:5px;border-radius:50%;background:var(--gold-pale);pointer-events:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){
+  #cue::after{animation:none}
+  #stationNext{animation:none}
+  html{scroll-behavior:auto}
+  .marquee{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  #drawer{transition:none}
+  .card,.card .ph img{transition:none}
+}
+</style>
+
+<header id="siteHeader">
+  <div id="announce"><p>Édition de Noël <i>✦</i> Pistachio &amp; Raspberry<span class="ann-hide"> <i>✦</i> Until the last candle of December</span></p></div>
+  <div class="nav-bar">
+    <a class="brand" href="#story" aria-label="Maison — back to top">
+      <svg class="crest" aria-hidden="true"><use href="#maison-crest"/></svg>
+      <span class="wordmark">MAISON<small>PÂTISSERIE DE PARIS</small></span>
+    </a>
+    <div class="head-right">
+      <nav>
+        <a class="hide-m" href="#collection">Collection</a>
+        <a class="hide-m" href="#craft">Savoir-faire</a>
+        <a class="hide-m" href="#atelier">La Maison</a>
+        <a class="hide-m" href="#cadeaux">Cadeaux</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+      <button type="button" id="basketBtn" aria-label="Open your basket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 9.5h15l-1.6 9.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L4.5 9.5Z"/><path d="M8.5 9.5 12 4l3.5 5.5"/><path d="M9.5 13.5v3.5M12 13.5v3.5M14.5 13.5v3.5"/></svg>
+        <span id="basketCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SCROLL STORY ============ -->
+<div id="story">
+  <div id="stage">
+    <div id="glow"></div>
+
+    <div class="frame" id="shots">
+      <div class="shot"><div class="media"><video src="assets/videos/station-1.mp4" poster="assets/stills/station-1.jpg" autoplay muted playsinline webkit-playsinline preload="auto" fetchpriority="high" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-label="The whole croissant splits open into its layers"></video><img class="base" src="assets/stills/station-1.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></div></div>
+      <div class="shot"><div class="media"><video src="assets/videos/station-2.mp4" poster="assets/stills/station-2.jpg" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-label="A gold knife spreads pistachio cream and the layers reassemble"></video><img class="base" src="assets/stills/station-2.jpg" alt="" aria-hidden="true" decoding="async"></div></div>
+      <div class="shot"><div class="media"><video src="assets/videos/station-3.mp4" poster="assets/stills/station-3.jpg" muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-label="A ribbon of dark chocolate swirls over the croissant"></video><img class="base" src="assets/stills/station-3.jpg" alt="" aria-hidden="true" decoding="async"></div></div>
+      <div class="shot"><div class="media"><video src="assets/videos/station-4.mp4" poster="assets/stills/station-4.jpg" muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Pistachio, raspberry and golden crumb rain over the festive finish"></video><img class="base" src="assets/stills/station-4.jpg" alt="" aria-hidden="true" decoding="async"></div></div>
+      <div class="shot"><div class="media"><video src="assets/videos/station-5.mp4" poster="assets/stills/station-5.jpg" muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-label="The croissant lowers and nestles into the open gift box"></video><img class="base" src="assets/stills/station-5.jpg" alt="" aria-hidden="true" decoding="async"></div></div>
+      <div class="shot"><div class="media"><video src="assets/videos/station-6.mp4" poster="assets/stills/station-6.jpg" muted playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback" aria-label="The lid closes, a burgundy ribbon ties the bow, candlelight and pine"></video><img class="base" src="assets/stills/station-6.jpg" alt="" aria-hidden="true" decoding="async"></div></div>
+    </div>
+
+    <div id="vignette"></div>
+    <div id="scrim-top"></div><div id="scrim"></div>
+    <canvas id="crumbs" aria-hidden="true"></canvas>
+
+
+    <div id="heroLogo" aria-hidden="true">
+      <svg class="crest"><use href="#maison-crest"/></svg>
+      <div><div class="hero-word">MAISON</div><div class="hero-rule"></div><div class="hero-sub">Pâtisserie de Paris</div></div>
+    </div>
+
+    <div class="panel" data-panel>
+      <div class="line line-sm line-kicker"><div class="rise"><div class="kicker">Maison · Paris</div></div></div>
+      <h1><span class="line"><span class="rise">Eighty-one layers</span></span><span class="line"><span class="rise">of <em>butter &amp; patience</em></span></span></h1>
+      <div class="line line-sm line-p"><div class="rise"><p>Three days laminated, baked at dawn.</p></div></div>
+      <div class="line line-sm line-cta"><div class="rise"><div class="cta-row"><a class="cta solid" href="#reserve">Reserve</a><a class="cta" href="#collection">Discover</a></div></div></div>
+    </div>
+    <div class="panel" data-panel>
+      <div class="line line-sm line-kicker"><div class="rise"><div class="kicker">Le Cœur</div></div></div>
+      <h2><span class="line"><span class="rise">A slow river</span></span><span class="line"><span class="rise">of <em>Bronte green</em></span></span></h2>
+      <div class="line line-sm line-p"><div class="rise"><p>Spread by hand — every layer returns home.</p></div></div>
+    </div>
+    <div class="panel" data-panel>
+      <div class="line line-sm line-kicker"><div class="rise"><div class="kicker">Chocolat</div></div></div>
+      <h2><span class="line"><span class="rise">Seventy percent,</span></span><span class="line"><span class="rise"><em>poured like silk</em></span></span></h2>
+      <div class="line line-sm line-p"><div class="rise"><p>Dark chocolate, tempered to a mirror.</p></div></div>
+    </div>
+    <div class="panel" data-panel>
+      <div class="line line-sm line-kicker"><div class="rise"><div class="kicker">L'Édition de Noël</div></div></div>
+      <h2><span class="line"><span class="rise">Red, green &amp;</span></span><span class="line"><span class="rise"><em>a little gold</em></span></span></h2>
+      <div class="line line-sm line-price"><div class="rise"><div class="price-line">€14 <span>Pistachio &amp; Raspberry</span></div></div></div>
+      <div class="line line-sm line-cta"><div class="rise"><div class="cta-row"><a class="cta solid" href="#reserve">Reserve yours</a></div></div></div>
+    </div>
+    <div class="panel" data-panel>
+      <div class="line line-sm line-kicker"><div class="rise"><div class="kicker">L'Écrin</div></div></div>
+      <h2><span class="line"><span class="rise">Made to be</span></span><span class="line"><span class="rise"><em>opened slowly</em></span></span></h2>
+      <div class="line line-sm line-p"><div class="rise"><p>Nestled, never pressed.</p></div></div>
+    </div>
+    <div class="panel" data-panel>
+      <div class="line line-sm line-kicker"><div class="rise"><div class="kicker">Joyeux Noël</div></div></div>
+      <h2><span class="line"><span class="rise">A little magic,</span></span><span class="line"><span class="rise"><em>beautifully wrapped</em></span></span></h2>
+      <div class="line line-sm line-p"><div class="rise"><p>Burgundy satin, tied by hand.</p></div></div>
+      <div class="line line-sm line-cta"><div class="rise"><div class="cta-row"><a class="cta solid" href="#reserve">Reserve the Noël edition</a></div></div></div>
+    </div>
+
+    <div id="chapter">01 — Le Croissant</div>
+    <div id="stationNav" role="navigation" aria-label="Croissant stations">
+      <button type="button" class="station-arrow" id="stationPrev" aria-label="Previous station">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+      </button>
+      <div id="rail"></div>
+      <button type="button" class="station-arrow" id="stationNext" aria-label="Next station">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+      <span class="nav-cap" aria-hidden="true">Next</span>
+    </div>
+    <div id="cue">Scroll — or tap the arrow</div>
+    <div id="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  </div>
+</div>
+
+<!-- ============ MARQUEE ============ -->
+<div class="banner-band" aria-hidden="true">
+  <div class="marquee">
+    <span>Maison <i>✦</i> <em>quatre-vingt-une couches</em> <i>✦</i> Beurre AOP <i>✦</i> <em>édition de Noël</em> <i>✦</i> Bronte Pistachio <i>✦</i> <em>Paris IV</em> <i>✦</i></span>
+    <span>Maison <i>✦</i> <em>quatre-vingt-une couches</em> <i>✦</i> Beurre AOP <i>✦</i> <em>édition de Noël</em> <i>✦</i> Bronte Pistachio <i>✦</i> <em>Paris IV</em> <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ============ COLLECTION ============ -->
+<section class="block light" id="collection">
+  <div class="sec-head reveal">
+    <div class="kicker">La Collection</div>
+    <h2>Twelve pastries, <em>twelve mornings</em></h2>
+    <p>Twelve different pastries, each with its own shape and its own morning — laminated, piped, caramelised and glazed at dawn in the Marais. Choose yours, and it will float to your basket.</p>
+    <div class="ornament" aria-hidden="true"><svg class="crest" aria-hidden="true"><use href="#maison-crest"/></svg></div>
+  </div>
+  <div class="cards">
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/pistachio-raspberry.webp" alt="Pistachio and raspberry croissant with Bronte praline, fresh raspberries and golden crumb" loading="lazy"></div>
+      <div class="card-tag">Édition de Noël</div>
+      <h3>Pistachio &amp; Raspberry</h3>
+      <p>Bronte praline through the honeycomb, fresh raspberry and a snowfall of golden crumb.</p>
+      <div class="notes">Pistache de Bronte · Framboise<br>Miette dorée</div>
+      <div class="card-foot">
+        <div class="p">€14</div>
+        <button type="button" class="add-btn" data-add data-name="Pistachio &amp; Raspberry" data-price="14">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/pain-au-chocolat.webp" alt="Pain au chocolat with glossy laminated layers and dark chocolate batons at the ends" loading="lazy"></div>
+      <div class="card-tag">Le Classique</div>
+      <h3>Pain au Chocolat</h3>
+      <p>Two batons of 70% chocolat folded into eighty-one layers, still warm at half past seven.</p>
+      <div class="notes">Chocolat 70% · Beurre AOP<br>Fleur de sel</div>
+      <div class="card-foot">
+        <div class="p">€6</div>
+        <button type="button" class="add-btn" data-add data-name="Pain au Chocolat" data-price="6">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/croissant-amandes.webp" alt="Almond croissant covered in toasted flaked almonds and powdered sugar" loading="lazy"></div>
+      <div class="card-tag">Le Dimanche</div>
+      <h3>Croissant aux Amandes</h3>
+      <p>Almond cream at the heart, toasted flakes on the crown, a dusting of sucre glace.</p>
+      <div class="notes">Crème d'amande · Amandes grillées<br>Sucre glace</div>
+      <div class="card-foot">
+        <div class="p">€8</div>
+        <button type="button" class="add-btn" data-add data-name="Croissant aux Amandes" data-price="8">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/brioche.webp" alt="Golden brioche à tête with a domed topknot and soft torn crumb" loading="lazy"></div>
+      <div class="card-tag">Le Matin</div>
+      <h3>Brioche à Tête</h3>
+      <p>Golden and pillowy, torn by hand — beurre, egg, and a whisper of orange blossom.</p>
+      <div class="notes">Beurre AOP · Œuf<br>Fleur d'oranger</div>
+      <div class="card-foot">
+        <div class="p">€7</div>
+        <button type="button" class="add-btn" data-add data-name="Brioche à Tête" data-price="7">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/chausson-aux-pommes.webp" alt="Chausson aux pommes, a half-moon apple turnover with a scored leaf pattern" loading="lazy"></div>
+      <div class="card-tag">Le Verger</div>
+      <h3>Chausson aux Pommes</h3>
+      <p>Reinette apple compote sealed in puffed pastry, scored like a leaf before the oven.</p>
+      <div class="notes">Pomme Reinette · Cannelle<br>Feuilletage caramélisé</div>
+      <div class="card-foot">
+        <div class="p">€6</div>
+        <button type="button" class="add-btn" data-add data-name="Chausson aux Pommes" data-price="6">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/pain-aux-raisins.webp" alt="Pain aux raisins spiral with crème pâtissière and plump dark raisins" loading="lazy"></div>
+      <div class="card-tag">Le Tourbillon</div>
+      <h3>Pain aux Raisins</h3>
+      <p>A slow spiral of crème pâtissière and rum-plumped raisins, glazed until it shines.</p>
+      <div class="notes">Crème pâtissière · Raisins<br>Rhum ambré</div>
+      <div class="card-foot">
+        <div class="p">€6</div>
+        <button type="button" class="add-btn" data-add data-name="Pain aux Raisins" data-price="6">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/kouign-amann.webp" alt="Kouign-amann with crisp caramelised layered petals and a butter sheen" loading="lazy"></div>
+      <div class="card-tag">La Bretagne</div>
+      <h3>Kouign-Amann</h3>
+      <p>Salted butter and sugar folded into the layers until the edges turn to caramel glass.</p>
+      <div class="notes">Beurre salé · Sucre<br>Caramel croustillant</div>
+      <div class="card-foot">
+        <div class="p">€7</div>
+        <button type="button" class="add-btn" data-add data-name="Kouign-Amann" data-price="7">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/eclair-chocolat.webp" alt="Éclair au chocolat with mirror-glossy dark chocolate glaze and a gold leaf flake" loading="lazy"></div>
+      <div class="card-tag">Le Miroir</div>
+      <h3>Éclair au Chocolat</h3>
+      <p>Choux filled with chocolate cream, a mirror of dark glaze, one flake of gold.</p>
+      <div class="notes">Chocolat 70% · Crème légère<br>Feuille d'or</div>
+      <div class="card-foot">
+        <div class="p">€8</div>
+        <button type="button" class="add-btn" data-add data-name="Éclair au Chocolat" data-price="8">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/mille-feuille.webp" alt="Mille-feuille with vanilla cream layers and chocolate chevron fondant" loading="lazy"></div>
+      <div class="card-tag">Les Mille Couches</div>
+      <h3>Mille-Feuille</h3>
+      <p>Caramelised puff, piped vanilla cream, and fondant feathered with chocolat.</p>
+      <div class="notes">Vanille Bourbon · Fondant<br>Feuilletage caramélisé</div>
+      <div class="card-foot">
+        <div class="p">€9</div>
+        <button type="button" class="add-btn" data-add data-name="Mille-Feuille" data-price="9">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/tartelette-citron.webp" alt="Tartelette citron with glossy lemon curd and torched meringue peaks" loading="lazy"></div>
+      <div class="card-tag">Le Soleil</div>
+      <h3>Tartelette Citron</h3>
+      <p>Bright lemon curd in a sablé shell, crowned with meringue torched to gold.</p>
+      <div class="notes">Citron · Meringue dorée<br>Pâte sablée</div>
+      <div class="card-foot">
+        <div class="p">€8</div>
+        <button type="button" class="add-btn" data-add data-name="Tartelette Citron" data-price="8">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/canele.webp" alt="Canelés de Bordeaux with dark caramelised fluted crusts, one cut open to show the custard centre" loading="lazy"></div>
+      <div class="card-tag">Le Bordeaux</div>
+      <h3>Canelés de Bordeaux</h3>
+      <p>Three little fluted custards — dark caramel outside, soft rum-and-vanilla heart.</p>
+      <div class="notes">Rhum · Vanille<br>Croûte caramélisée</div>
+      <div class="card-foot">
+        <div class="p">€7</div>
+        <button type="button" class="add-btn" data-add data-name="Canelés de Bordeaux" data-price="7">Add to basket</button>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="ph"><img src="assets/pastries/palmier.webp" alt="Heart-shaped palmiers with caramelised sugar edges and flaky spirals" loading="lazy"></div>
+      <div class="card-tag">Le Cœur</div>
+      <h3>Palmier</h3>
+      <p>A heart of puff pastry rolled in sugar, baked until the edges caramelise and sing.</p>
+      <div class="notes">Sucre caramélisé · Beurre AOP<br>Feuilletage fin</div>
+      <div class="card-foot">
+        <div class="p">€5</div>
+        <button type="button" class="add-btn" data-add data-name="Palmier" data-price="5">Add to basket</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CRAFT / SAVOIR-FAIRE ============ -->
+<section class="block" id="craft">
+  <div class="split">
+    <div class="reveal">
+      <div class="frame-img"><img src="assets/supporting/laminating-hands.webp" alt="The baker's hands rolling laminated dough on dark marble, layers visible at the edge" loading="lazy"></div>
+      <p class="caption">Le tourage — folded by hand, rested, folded again</p>
+    </div>
+    <div class="reveal">
+      <div class="kicker left">Savoir-faire</div>
+      <h2 class="sec-h">Three days of patience, <em>one morning of gold</em></h2>
+      <div class="steps">
+        <div class="step"><b>01</b><div>
+          <h3>La lamination</h3>
+          <p>Dough and beurre AOP are folded, rested and folded again — eighty-one layers, counted like verses.</p>
+        </div></div>
+        <div class="step"><b>02</b><div>
+          <h3>Trois jours</h3>
+          <p>Three days of cold rest let the flavour deepen and the layers learn to stand apart.</p>
+        </div></div>
+        <div class="step"><b>03</b><div>
+          <h3>Cuisson à l'aube</h3>
+          <p>Baked at dawn, glazed while warm, and on the marble by half past seven. Never yesterday's.</p>
+        </div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>81</b><span>Layers</span></div>
+        <div class="stat"><b>3</b><span>Days of lamination</span></div>
+        <div class="stat"><b>7h30</b><span>First bake, daily</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="reveal">
+      <div class="kicker left">Les Ingrédients</div>
+      <h2 class="sec-h">Nothing to hide, <em>everything to taste</em></h2>
+      <div class="body-copy">
+        <p>Five ingredients carry the Noël edition, and each one travels to Paris for a reason. We name them the way a maison should — plainly, and with pride.</p>
+      </div>
+      <ul class="menu-list">
+        <li><span class="n">Pistache de Bronte</span><span class="dots"></span><span class="o">Sicile</span></li>
+        <li><span class="n">Beurre AOP</span><span class="dots"></span><span class="o">Charentes</span></li>
+        <li><span class="n">Chocolat 70%</span><span class="dots"></span><span class="o">Single origin</span></li>
+        <li><span class="n">Framboise fraîche</span><span class="dots"></span><span class="o">Du matin</span></li>
+        <li><span class="n">Vanille Bourbon</span><span class="dots"></span><span class="o">Madagascar</span></li>
+      </ul>
+    </div>
+    <div class="reveal flip">
+      <div class="frame-img"><img src="assets/supporting/ingredients-flatlay.webp" alt="Beurre AOP, Bronte pistachios, dark chocolate, raspberries and vanilla on green marble" loading="lazy"></div>
+      <p class="caption">Bronte · beurre · chocolat · framboise</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATELIER / LA MAISON ============ -->
+<section id="atelier">
+  <div class="bleed"><img src="assets/supporting/atelier-interior.webp" alt="The Maison salon in deep green and burgundy, croissants on marble, the Eiffel Tower beyond the window" loading="lazy"></div>
+  <div class="veil">
+    <div class="atelier-panel reveal">
+      <div class="kicker left">La Maison</div>
+      <h2>A salon the colour of <em>deep green &amp; burgundy</em></h2>
+      <p>Maison began with a single conviction: a croissant is architecture. In our Marais salon the trays come up from the atelier below, the espresso is short, and Paris does the rest through tall windows.</p>
+      <p>Everything you see — the écrin, the ribbon, the gold at the edge — exists to honour what is inside.</p>
+      <p class="sig">— Maison, Paris IV</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CADEAUX ============ -->
+<section class="block" id="cadeaux">
+  <div class="split" data-fly>
+    <div class="reveal">
+      <div class="frame-img"><svg class="crest pack-seal" aria-hidden="true"><use href="#maison-crest"/></svg><img src="assets/supporting/coffee-gift-table.webp" alt="Pistachio and raspberry croissant with an espresso and the deep green Maison coffret tied with burgundy ribbon" loading="lazy"></div>
+      <p class="caption">L'écrin Maison — deep green, burgundy satin</p>
+    </div>
+    <div class="reveal">
+      <div class="kicker left">Cadeaux</div>
+      <h2 class="sec-h">The coffrets, <em>ready to give</em></h2>
+      <div class="body-copy">
+        <p>Deep green, gold at the edge, burgundy satin tied by hand. A croissant, presented like jewellery — choose the coffret and we will tie the bow.</p>
+      </div>
+      <div class="coffret-list">
+        <div class="coffret">
+          <div class="info">
+            <div class="tag">Pour un</div>
+            <h3>Coffret Noël</h3>
+            <p>One Pistachio &amp; Raspberry croissant in the deep green écrin, ribbon tied by hand.</p>
+          </div>
+          <div class="buy">
+            <div class="p">€18</div>
+            <button type="button" class="add-btn" data-add data-name="Coffret Noël" data-price="18" data-img="assets/gift-box-open.webp">Add to basket</button>
+          </div>
+        </div>
+        <div class="coffret">
+          <div class="info">
+            <div class="tag">Pour deux</div>
+            <h3>Coffret Duo</h3>
+            <p>Two Noël croissants nestled side by side — one for them, one you will pretend is also for them.</p>
+          </div>
+          <div class="buy">
+            <div class="p">€32</div>
+            <button type="button" class="add-btn" data-add data-name="Coffret Duo" data-price="32" data-img="assets/gift-box-ribbon.webp">Add to basket</button>
+          </div>
+        </div>
+        <div class="coffret">
+          <div class="info">
+            <div class="tag">La Table</div>
+            <h3>Coffret Maison</h3>
+            <p>Four for the table — Noël, pain au chocolat, croissant aux amandes, and one more Noël, because.</p>
+          </div>
+          <div class="buy">
+            <div class="p">€54</div>
+            <button type="button" class="add-btn" data-add data-name="Coffret Maison" data-price="54" data-img="assets/final-noel.webp">Add to basket</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS / TESTIMONIALS ============ -->
+<section class="block light" id="press">
+  <div class="sec-head reveal">
+    <div class="kicker">On dit de nous</div>
+    <h2>Word travels <em>at breakfast</em></h2>
+    <div class="ornament" aria-hidden="true">✦</div>
+  </div>
+  <div class="quotes">
+    <figure class="quote reveal">
+      <div class="stars" aria-hidden="true">✦✦✦✦✦</div>
+      <blockquote>“The layers shatter like thin ice, then the Bronte green arrives. I have crossed Paris for less.”</blockquote>
+      <cite>Une habituée · Le Marais</cite>
+    </figure>
+    <figure class="quote reveal">
+      <div class="stars" aria-hidden="true">✦✦✦✦✦</div>
+      <blockquote>“It arrives in a green écrin with a burgundy bow, and for a moment nobody wants to open it.”</blockquote>
+      <cite>Un cadeau de Noël · Paris VII</cite>
+    </figure>
+    <figure class="quote reveal">
+      <div class="stars" aria-hidden="true">✦✦✦✦✦</div>
+      <blockquote>“Eighty-one layers is not a boast. You can count them, if you can bear to go slowly.”</blockquote>
+      <cite>Le petit-déjeuner · Dimanche</cite>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ RESERVE ============ -->
+<section class="block" id="reserve">
+  <div class="reserve-grid">
+    <div class="reveal">
+      <div class="frame-img"><img src="assets/festive-finish.webp" alt="Pistachio and raspberry croissant with golden crumb" loading="lazy"></div>
+      <p class="caption">L'Édition de Noël — €14</p>
+    </div>
+    <div class="order reveal">
+      <div id="orderForm">
+        <div class="kicker left">Réservation</div>
+        <h2>Reserve the <em>Noël edition</em></h2>
+        <p class="sub">Baked to order each morning in Paris, boxed by hand, ready for collection from noon. €14 each.</p>
+        <div class="qty-row">
+          <span class="lbl">Quantity</span>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="One fewer">−</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="One more">+</button>
+          </div>
+          <div class="total"><small>Total</small><b id="total">€14</b></div>
+        </div>
+        <button type="button" id="reserveBtn">Reserve</button>
+        <p class="fine">Collection from the Paris boutique · 12 Rue de Sévigné<br>Please allow one morning's notice.</p>
+      </div>
+      <div id="confirm" role="status">
+        <svg class="crest" aria-hidden="true"><use href="#maison-crest"/></svg>
+        <h3>Merci — <em>it's yours</em></h3>
+        <p id="confirmText"></p>
+        <button type="button" class="add-btn" id="viewBasket">View basket</button><br>
+        <button type="button" id="again">Reserve more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT + NEWSLETTER ============ -->
+<section class="block" id="visit">
+  <div class="visit-grid">
+    <div class="reveal">
+      <div class="kicker left">Nous Rendre Visite</div>
+      <h2 class="sec-h">The boutique, <em>Le Marais</em></h2>
+      <p class="addr-line"><b>12 Rue de Sévigné</b><br>Le Marais · Paris IV<br>Espresso at the marble counter, coffrets tied to order.</p>
+      <ul class="hours">
+        <li><span class="d">Mar – Ven</span><span class="dots"></span><span class="h">7h30 – 19h</span></li>
+        <li><span class="d">Samedi</span><span class="dots"></span><span class="h">8h – 19h</span></li>
+        <li><span class="d">Dimanche</span><span class="dots"></span><span class="h">8h – 14h</span></li>
+        <li><span class="d">Lundi</span><span class="dots"></span><span class="h">L'atelier se repose</span></li>
+      </ul>
+    </div>
+    <div class="news reveal">
+      <div class="kicker left">La Lettre Maison</div>
+      <h2 class="sec-h">First taste of <em>each season</em></h2>
+      <p>One letter a month — the new edition before it reaches the marble, the morning the Noël coffrets open, and nothing else. No noise, only butter.</p>
+      <form id="newsForm" novalidate>
+        <input type="email" id="newsEmail" placeholder="Votre adresse e-mail" aria-label="Email address" autocomplete="email">
+        <button type="submit">S'inscrire</button>
+      </form>
+      <p id="newsMsg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <svg class="crest" aria-hidden="true"><use href="#maison-crest"/></svg>
+  <div class="fm">MAISON</div>
+  <div class="foot-sub">Pâtisserie de Paris</div>
+  <div class="ornament" aria-hidden="true">✦</div>
+  <div class="foot-grid">
+    <div>
+      <h4>La Boutique</h4>
+      <p>12 Rue de Sévigné<br>Le Marais · Paris IV</p>
+    </div>
+    <div>
+      <h4>Horaires</h4>
+      <p>Mar – Ven · 7h30 – 19h<br>Sam · 8h – 19h · Dim · 8h – 14h</p>
+    </div>
+    <div>
+      <h4>La Collection</h4>
+      <p><a href="#collection">Pistachio &amp; Raspberry</a><br><a href="#collection">Pain au Chocolat</a><br><a href="#collection">Mille-Feuille</a></p>
+    </div>
+    <div>
+      <h4>Maison</h4>
+      <p><a href="#craft">Savoir-faire</a><br><a href="#cadeaux">Les coffrets</a><br><a href="#reserve">Réservation</a></p>
+    </div>
+  </div>
+  <div class="tiny">Eighty-one layers · Butter &amp; patience · Joyeux Noël<br>© <span id="year">2026</span> Maison — Pâtisserie de Paris</div>
+</footer>
+
+<!-- ============ BASKET DRAWER ============ -->
+<div id="scrimBasket"></div>
+<aside id="drawer" aria-label="Your basket" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-kicker">Maison · Paris</div>
+      <h3>Votre panier</h3>
+    </div>
+    <button type="button" id="drawerClose" aria-label="Close basket">✕</button>
+  </div>
+  <div id="drawerBody">
+    <div id="drawerEmpty">
+      <svg class="crest" aria-hidden="true"><use href="#maison-crest"/></svg>
+      <p>Your basket is empty —<br>the morning is still young.</p>
+      <a class="cta" href="#collection" id="emptyBrowse" style="margin-top:26px">Browse the collection</a>
+    </div>
+    <div id="drawerItems"></div>
+  </div>
+  <div id="checkoutDone" hidden>
+    <svg class="crest" aria-hidden="true"><use href="#maison-crest"/></svg>
+    <h3>Merci — <em>commande reçue</em></h3>
+    <p id="doneText"></p>
+    <button type="button" class="add-btn" id="doneClose">Continuer</button>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" hidden>
+    <div class="row-between"><span>Sous-total</span><span class="val" id="drawerSub">€0</span></div>
+    <div class="row-between"><span>Collection boutique</span><span class="val">Offerte</span></div>
+    <div class="row-between grand"><span>Total</span><b id="drawerTotal">€0</b></div>
+    <p class="drawer-note">Collection from the Paris boutique, 12 Rue de Sévigné — boxed by hand, ribbon tied.</p>
+    <button type="button" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<script>
+(function(){
+  "use strict";
+  var story=document.getElementById('story'), stage=document.getElementById('stage'),
+      shots=[].slice.call(document.querySelectorAll('.shot')),
+      videos=shots.map(function(sh){return sh.querySelector('video');}),
+      panels=[].slice.call(document.querySelectorAll('[data-panel]')),
+      rises=panels.map(function(pn){return [].slice.call(pn.querySelectorAll('.rise'));}),
+      cue=document.getElementById('cue'), chapter=document.getElementById('chapter'),
+      heroLogo=document.getElementById('heroLogo'),
+      rail=document.getElementById('rail'), progressBar=document.getElementById('progressBar');
+  var N=videos.length; /* six stations, one writing panel and one bubble each */
+  /* one text beat per station (start,end in station units): the writing
+     rises in as its station's film plays and out as the next begins */
+  var beats=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]];
+  var names=['01 \u2014 Le Croissant','02 \u2014 Le C\u0153ur','03 \u2014 Chocolat',
+             '04 \u2014 L\u2019\u00c9dition de No\u00ebl','05 \u2014 L\u2019\u00c9crin','06 \u2014 Joyeux No\u00ebl'];
+  /* where a bubble/arrow tap lands inside each station (station units):
+     writing fully risen, the film mid-action — the last station lands
+     late so the lid is closed and the ribbon tied */
+  var landings=[0,1.5,2.5,3.5,4.5,5.62];
+  /* stage fallback tint per station (sampled video edge colours);
+     the visible extension is each shot's own CSS gradient */
+  var bgs=[[1,8,6],[1,8,6],[10,0,1],[8,0,0],[4,12,8],[4,6,5]];
+  /* Subject framing per station [scale, lift in vh, shift in vw],
+     interpolated continuously with scroll so the camera eases rather
+     than jumps. Mobile: the pastry/box is lifted (and eased back at
+     the box stations, where the subject fills the lower frame; the
+     empty dark top of the frame simply leaves the screen) so it
+     sits clear above the writing underneath. Desktop: the subject
+     shifts right, clear of the left-hand writing column. */
+  var frameM=[[1,-5,-3],[1,-4,-3],[1,-3,-3],[1,-15,-3],[1,-17,-3],[1,-26,-3]];
+  var frameD=[[1,0,17],[1,0,17],[1,0,17],[1,0,17],[1,0,17],[1,0,17]];
+  var dots=[];
+  for(var i=0;i<N;i++){
+    var b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label','Station '+(i+1)+' \u2014 '+names[i].slice(5));
+    b.innerHTML='<i>'+(i+1)+'</i><span class="rail-label" aria-hidden="true">'+names[i]+'</span>';
+    (function(k){b.addEventListener('click',function(){goToStation(k);});})(i);
+    rail.appendChild(b);dots.push(b);
+  }
+  var prevBtn=document.getElementById('stationPrev'),
+      nextBtn=document.getElementById('stationNext'),
+      activeStation=-1;
+  var desktop=window.matchMedia('(min-width:900px)');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function smooth(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+
+  /* ---------- video scrubbing: scroll position IS the playhead ---------- */
+  /* Every station carries a plain JPEG still (img.base) OVER its video,
+     always opacity 1, no state dependency — the croissant is on screen
+     even if the video never loads, autoplay is blocked (Android WebView
+     requires a gesture by default), or the WebView paints its giant
+     native play overlay on the video underneath. The still only fades
+     (.painted) once a real, non-black video frame is verified below.
+     A resolved play() promise is NOT proof of a painted frame — that
+     was the empty-hero bug: play() resolved, the still was covered,
+     and the WebView surface had nothing on it. */
+  var painted=[], priming=[], lastPrimeTry=[];
+  /* scrub seek state: the latest wanted time per station, the frame it
+     belongs to, and when the last seek was issued (see scrub below) */
+  var seekWant=[null,null,null,null,null,null],
+      seekFrame=[-1,-1,-1,-1,-1,-1],
+      seekIssuedAt=[0,0,0,0,0,0];
+  var gestureEvents=['touchstart','touchend','pointerdown','click','wheel','keydown','scroll'];
+  function maybeStopGestureRetry(){
+    if(painted.every(function(p){return p;}))
+      gestureEvents.forEach(function(ev){window.removeEventListener(ev,gesturePrime);});
+  }
+  videos.forEach(function(v,i){
+    painted.push(false); priming.push(false); lastPrimeTry.push(0);
+    /* Properties in JS as well as attributes: the muted attribute alone
+       is not reliably honoured, and unmuted = autoplay refused. */
+    v.muted=true; v.defaultMuted=true; v.volume=0;
+    v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    v.controls=false; v.removeAttribute('controls');
+    v.disablePictureInPicture=true;
+    try{v.disableRemotePlayback=true;}catch(e){}
+    v.setAttribute('controlslist','nodownload noplaybackrate noremoteplayback');
+    function markPainted(){
+      if(painted[i]) return;
+      painted[i]=true;
+      shots[i].classList.add('painted');
+      maybeStopGestureRetry();
+    }
+    /* Verify the decoded frame is real picture, not a black/transparent
+       surface: sample it on a tiny canvas. Same-origin assets, so the
+       canvas is never tainted; if sampling itself fails, trust events. */
+    function frameLooksReal(){
+      if(v.readyState<2||!v.videoWidth) return false;
+      try{
+        var c=frameLooksReal._c||(frameLooksReal._c=document.createElement('canvas'));
+        c.width=24;c.height=24;
+        var x=c.getContext('2d',{willReadFrequently:true});
+        x.drawImage(v,0,0,24,24);
+        var d=x.getImageData(0,0,24,24).data,sum=0,max=0;
+        for(var k=0;k<d.length;k+=4){
+          var lum=d[k]*0.3+d[k+1]*0.55+d[k+2]*0.15;
+          sum+=lum; if(lum>max)max=lum;
+        }
+        return (sum/(d.length/4))>5&&max>40;
+      }catch(e){return true;}
+    }
+    function tryMarkPainted(){
+      if(!painted[i]&&frameLooksReal()) markPainted();
+      return painted[i];
+    }
+    v._tryMarkPainted=tryMarkPainted;
+    /* A presented frame is the ground truth that the video is visible;
+       re-arm until the sampled frame is real picture. */
+    if('requestVideoFrameCallback' in v){
+      var arm=function(){v.requestVideoFrameCallback(function(){
+        if(!tryMarkPainted()&&!painted[i]) arm();
+      });};
+      arm();
+    }
+    v.addEventListener('playing',function(){
+      tryMarkPainted();
+      /* autoplay got there first: freeze on the frame, scroll drives it */
+      if(!priming[i]){try{v.pause();}catch(e){}}
+    });
+    v.addEventListener('seeked',function(){
+      tryMarkPainted();
+      /* a newer scrub position arrived while this seek was decoding:
+         go straight to it instead of dropping it (dropped updates
+         were half the 4-to-6 jitter) */
+      if(seekWant[i]!==null) issueSeek(i);
+    });
+    v.addEventListener('loadeddata',function(){tryMarkPainted();});
+    /* Seek a hair in as soon as metadata lands so the first frame decodes
+       even before/without a successful play(). */
+    v.addEventListener('loadedmetadata',function(){
+      if(!painted[i]&&v.currentTime<0.04){try{v.currentTime=0.04;}catch(e){}}
+    });
+    v.addEventListener('error',function(){shots[i].classList.add('failed');},true);
+  });
+
+  function ensureLoaded(idx){
+    if(idx<0||idx>=N) return;
+    var v=videos[idx];
+    if(v.preload!=='auto'){v.preload='auto'; try{v.load();}catch(e){}}
+  }
+  /* Prime one station: muted play() so a frame paints, then pause and let
+     the scroll scrub own the playhead. Rejection (autoplay policy) is
+     fine — the still is showing, and the next gesture retries. */
+  function primeOne(idx,force){
+    var v=videos[idx];
+    if(!v||painted[idx]||priming[idx]) return;
+    var now=performance.now();
+    if(!force&&now-lastPrimeTry[idx]<1200) return;
+    lastPrimeTry[idx]=now;
+    priming[idx]=true;
+    v.muted=true; v.playsInline=true;
+    function done(ok){
+      priming[idx]=false;
+      /* play() resolving proves nothing about painting — verify the
+         frame itself before the still is allowed to fade. */
+      if(ok) v._tryMarkPainted();
+      try{v.pause();}catch(e){}
+      if(!ok&&v.readyState>=1&&v.currentTime<0.04){try{v.currentTime=0.04;}catch(e){}}
+    }
+    var pr;
+    try{pr=v.play();}catch(e){done(false);return;}
+    if(pr&&pr.then) pr.then(function(){done(true);}).catch(function(){done(false);});
+    else done(true);
+  }
+  /* Hero first, immediately; the rest staggered so six decoders and six
+     downloads never fight the hero frame on a phone connection. */
+  primeOne(0);
+  var restPrimed=false;
+  function primeRest(){
+    if(restPrimed) return; restPrimed=true;
+    primeOne(1);
+    for(var i=2;i<N;i++)(function(k){
+      setTimeout(function(){ensureLoaded(k);primeOne(k);},400*(k-1));
+    })(i);
+  }
+  window.addEventListener('load',function(){setTimeout(primeRest,250);});
+  setTimeout(primeRest,2500); /* if load is held up, prime anyway */
+  /* If autoplay was refused, the first real interaction unlocks it.
+     play() is called synchronously inside the gesture handler — Android
+     WebView only counts it as a user gesture that way. */
+  var lastGesturePrime=0;
+  function gesturePrime(){
+    var now=performance.now();
+    if(now-lastGesturePrime<500) return;
+    lastGesturePrime=now;
+    for(var i=0;i<N;i++) if(!painted[i]){ensureLoaded(i);primeOne(i,true);}
+  }
+  gestureEvents.forEach(function(ev){
+    window.addEventListener(ev,gesturePrime,{passive:true});
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden) gesturePrime();
+  });
+  var paintWatch=setInterval(function(){
+    var all=true;
+    for(var i=0;i<N;i++){
+      if(painted[i]) continue;
+      all=false;
+      if(videos[i].readyState>=2) videos[i]._tryMarkPainted();
+    }
+    if(all) clearInterval(paintWatch);
+  },700);
+
+  /* Seek coalescing, frame-quantised. The films are 24fps, so the
+     picture only changes 24 times per second of film: a seek is
+     issued only when the wanted FRAME changes, never for sub-frame
+     scroll wobble or the easing tail. While a seek is decoding,
+     newer positions are remembered (seekWant) and issued the moment
+     'seeked' fires — updates are coalesced to the latest, never
+     dropped, so the playhead cannot lag a stale frame behind the
+     scroll and then jump. The station films are encoded for this:
+     a keyframe every 6 frames and no B-frames, so any seek decodes
+     at most 5 frames in either direction. */
+  function issueSeek(idx){
+    var v=videos[idx], want=seekWant[idx];
+    if(!v||want===null) return;
+    seekWant[idx]=null;
+    seekIssuedAt[idx]=performance.now();
+    try{
+      if(Math.abs(v.currentTime-want)>0.45&&typeof v.fastSeek==='function') v.fastSeek(want);
+      else v.currentTime=want;
+    }catch(e){try{v.currentTime=want;}catch(e2){}}
+  }
+  function scrub(idx,frac,now){
+    var v=videos[idx];
+    if(!v||v.readyState<2||!isFinite(v.duration)||v.duration===0) return;
+    if(!v.paused&&!priming[idx]){try{v.pause();}catch(e){}}
+    var want=0.04+clamp(frac,0,1)*(v.duration-0.09);
+    var frame=Math.round(want*24);
+    want=frame/24+0.001; /* land inside that frame, not on its edge */
+    if(frame===seekFrame[idx]){
+      /* already showing (or already heading to) this exact frame;
+         the currentTime check catches a prime/play having moved
+         the playhead since */
+      if(v.seeking||Math.abs(v.currentTime-want)<0.06) return;
+    }
+    seekFrame[idx]=frame;
+    seekWant[idx]=want;
+    /* issue now unless a seek is already decoding — then 'seeked'
+       issues this latest position. A seek stuck over 600ms (error,
+       stalled network) is overridden rather than waited on. */
+    if(!v.seeking||now-seekIssuedAt[idx]>600) issueSeek(idx);
+  }
+
+  var target=0,current=0,lastBeat=-1,lastStation=-1,lastNeighbour=0;
+  var introStart=performance.now(); /* hero writing rises in layered on load */
+  function measure(){
+    var r=story.getBoundingClientRect();
+    var travel=story.offsetHeight-window.innerHeight;
+    target=clamp(-r.top/travel,0,1)*N;
+    if(target>=N) target=N-0.0001;
+  }
+  function render(p,now){
+    var station=clamp(Math.floor(p),0,N-1), frac=p-station;
+    /* short blend across the seam only; the motion is the scrubbed video */
+    var blend=smooth((frac-0.93)/0.07);
+    for(var i=0;i<N;i++){
+      var o=0;
+      if(i===station) o=1;
+      else if(i===station+1) o=blend;
+      var os=o.toFixed(3), vs=o>0.002?'visible':'hidden',
+          zs=(i===station+1&&blend>0)?'2':'1', st=shots[i].style;
+      if(st.opacity!==os) st.opacity=os;
+      if(st.visibility!==vs) st.visibility=vs;
+      if(st.zIndex!==zs) st.zIndex=zs;
+    }
+    scrub(station,frac,now);
+    /* Pre-seek the neighbouring station to its handoff frame long before
+       the crossfade starts, so its first/last frame is already decoded
+       and painted when it fades in — in both scroll directions. The
+       handoff frame never changes, so this is checked a few times a
+       second (and on every station change), not every frame. */
+    if(station!==lastStation||now-lastNeighbour>200){
+      lastNeighbour=now;
+      if(frac>0.35&&station+1<N){ensureLoaded(station+1);if(!painted[station+1])primeOne(station+1);scrub(station+1,0,now);}
+      if(frac<0.35&&station>0){ensureLoaded(station-1);if(!painted[station-1])primeOne(station-1);scrub(station-1,1,now);}
+    }
+    if(station!==lastStation){lastStation=station;ensureLoaded(station);ensureLoaded(station+1);}
+
+    /* subject framing, eased between stations with scroll */
+    var fr=desktop.matches?frameD:frameM;
+    var fi=clamp(Math.floor(p),0,N-2), ff=clamp(p-fi,0,1);
+    var fs=fr[fi][0]+(fr[fi+1][0]-fr[fi][0])*ff,
+        fy=fr[fi][1]+(fr[fi+1][1]-fr[fi][1])*ff,
+        fx=fr[fi][2]+(fr[fi+1][2]-fr[fi][2])*ff;
+    stage.style.setProperty('--ms',fs.toFixed(4));
+    stage.style.setProperty('--my',(fy*window.innerHeight/100).toFixed(1)+'px');
+    stage.style.setProperty('--mx',(fx*window.innerWidth/100).toFixed(1)+'px');
+
+    /* Writing entrance, exactly as the Gangus Garage Spectre film:
+       layered, scroll-driven and reversible. EVERY layer of writing
+       — kicker, each headline line, the short line, price, buttons —
+       sits in its own overflow-hidden mask and rises up out of it,
+       one after another: later layers start later and travel
+       further (115% + 26% per layer below their place), eased with
+       smoothstep. On exit the layers keep rising up out of their
+       masks, top layer first, as the block fades. The first station
+       plays the same layered entrance on load, so the writing is
+       seen arriving, not just sitting there. */
+    var intro=(reduced||p>0.25)?1:clamp((now-introStart-180)/1400,0,1);
+    var beat=0;
+    for(var j=0;j<panels.length;j++){
+      var bs=beats[j][0],be=beats[j][1];
+      var inU=bs===0?intro:clamp((p-(bs-0.10))/0.36,0,1);
+      var outU=be>=N?0:clamp((p-(be-0.24))/0.22,0,1);
+      var o2=smooth(clamp(inU*2.4,0,1))*(1-smooth(clamp(outU*1.7,0,1)));
+      if(p>=bs&&p<be) beat=j;
+      var pn=panels[j];
+      pn.style.opacity=o2.toFixed(3);
+      pn.style.visibility=o2>0.002?'visible':'hidden';
+      pn.classList.toggle('live',o2>0.6);
+      if('inert' in pn) pn.inert=o2<=0.6;
+      pn.setAttribute('aria-hidden',o2<=0.6?'true':'false');
+      if(o2>0.002||(inU>0&&outU<1)){
+        var nl=rises[j].length;
+        for(var li=0;li<nl;li++){
+          var eIn=smooth(clamp(inU*1.5-li*0.115,0,1));
+          var eOut=smooth(clamp(outU*1.4-(nl-1-li)*0.08,0,1));
+          var y=reduced?0:(1-eIn)*(115+26*li)-eOut*(128-8*li);
+          rises[j][li].style.transform='translateY('+y.toFixed(2)+'%)';
+        }
+      }
+    }
+    if(beat!==lastBeat){lastBeat=beat;chapter.textContent=names[beat];}
+    /* active bubble = nearest station landing, so scrolling and
+       tapping always agree on which station you are at */
+    var active=0,best=1e9;
+    for(var ai=0;ai<N;ai++){var ad=Math.abs(p-landings[ai]);if(ad<best){best=ad;active=ai;}}
+    if(active!==activeStation){
+      activeStation=active;
+      dots.forEach(function(dt,k){
+        dt.classList.toggle('on',k===active);
+        if(k===active)dt.setAttribute('aria-current','true');else dt.removeAttribute('aria-current');
+      });
+      prevBtn.disabled=active===0;
+      nextBtn.setAttribute('aria-label',active===N-1?'Continue below the stations':'Next station');
+    }
+    var lo=clamp(station,0,N-2), f=clamp(frac,0,1);
+    var c=bgs[lo].map(function(v,k){return Math.round(v+(bgs[lo+1][k]-v)*f);});
+    stage.style.background='rgb('+c[0]+','+c[1]+','+c[2]+')';
+    cue.style.opacity=p>0.18?'0':'1';
+    /* opening logo: arrives with the first panel's layered entrance,
+       lifts away as station two approaches — never over the pastry */
+    if(heroLogo){
+      var logoOut=smooth(clamp((p-0.52)/0.3,0,1));
+      var logoO=smooth(clamp(intro*1.6,0,1))*(1-logoOut);
+      heroLogo.style.opacity=logoO.toFixed(3);
+      heroLogo.style.visibility=logoO>0.002?'visible':'hidden';
+      heroLogo.style.transform='translate(-50%,'+(-16*logoOut).toFixed(1)+'px) scale('+(0.96+0.04*smooth(intro)-0.03*logoOut).toFixed(3)+')';
+    }
+    if(progressBar) progressBar.style.transform='scaleX('+(p/N).toFixed(4)+')';
+  }
+  /* ---------- station navigation: bubbles + arrows ---------- */
+  /* Tapping travels by animating the real scroll position, so the
+     films scrub through every intervening moment and the writing
+     rises/falls exactly as if the visitor had scrolled there.
+     A wheel/touch mid-journey hands control straight back. */
+  var navAnim=null;
+  function scrollYFor(p){
+    var travel=story.offsetHeight-window.innerHeight;
+    return story.offsetTop+(p/N)*travel;
+  }
+  function jumpTo(y){ /* instant: CSS smooth-scroll would fight the animation */
+    try{window.scrollTo({top:y,left:0,behavior:'instant'});}
+    catch(e){window.scrollTo(0,y);}
+  }
+  function animateScrollTo(y,dur){
+    if(navAnim)cancelAnimationFrame(navAnim);
+    var y0=window.scrollY,t0=performance.now();
+    if(reduced||Math.abs(y-y0)<2){jumpTo(y);return;}
+    function step(now){
+      var u=clamp((now-t0)/dur,0,1);
+      var e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2; /* easeInOutCubic */
+      jumpTo(y0+(y-y0)*e);
+      if(u<1)navAnim=requestAnimationFrame(step);else navAnim=null;
+    }
+    navAnim=requestAnimationFrame(step);
+  }
+  function goToStation(k){
+    k=clamp(k,0,N-1);
+    var dist=Math.abs(landings[k]-current);
+    animateScrollTo(scrollYFor(landings[k]),clamp(650+520*dist,650,2400));
+  }
+  prevBtn.addEventListener('click',function(){goToStation(activeStation-1);});
+  nextBtn.addEventListener('click',function(){
+    if(activeStation>=N-1){
+      /* past the last station: continue into the page below */
+      animateScrollTo(story.offsetTop+story.offsetHeight-window.innerHeight+4,1100);
+    }else goToStation(activeStation+1);
+  });
+  ['wheel','touchstart'].forEach(function(ev){
+    window.addEventListener(ev,function(){
+      if(navAnim){cancelAnimationFrame(navAnim);navAnim=null;}
+    },{passive:true});
+  });
+  window.addEventListener('keydown',function(e){
+    /* arrows drive the stations only while the story is on screen
+       and the visitor is not typing somewhere below */
+    var tag=(e.target&&e.target.tagName)||'';
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT') return;
+    if(window.scrollY>story.offsetTop+story.offsetHeight-window.innerHeight+8) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();nextBtn.click();}
+    else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();prevBtn.click();}
+  });
+  function loop(now){
+    measure();
+    /* follow the scroll closely enough that the film never trails
+       behind it, and snap the last half-frame instead of easing
+       through a long tail of sub-frame positions */
+    current+=(target-current)*(reduced?1:0.15);
+    if(Math.abs(target-current)<0.0018) current=target;
+    render(current,now||performance.now());
+    requestAnimationFrame(loop);
+  }
+  render(0,performance.now());
+  requestAnimationFrame(loop);
+
+  /* ---------- falling crumbs / gold dust ---------- */
+  var cv=document.getElementById('crumbs'), ctx=cv.getContext('2d'), W=0,H=0,parts=[];
+  function sizeCanvas(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    W=stage.clientWidth; H=stage.clientHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  sizeCanvas(); window.addEventListener('resize',sizeCanvas);
+  var COUNT=reduced?0:56;
+  for(var k=0;k<COUNT;k++) parts.push(spawn(true));
+  function spawn(anywhere){
+    return {x:Math.random()*2000, y:anywhere?Math.random()*1400:-10,
+      r:0.7+Math.random()*2.1, vy:0.16+Math.random()*0.5,
+      ph:Math.random()*Math.PI*2, sw:0.2+Math.random()*0.7,
+      gold:Math.random()<0.72, a:0.25+Math.random()*0.6};
+  }
+  var t0=performance.now();
+  (function dust(now){
+    requestAnimationFrame(dust);
+    if(!COUNT||document.hidden) return;
+    var t=(now-t0)/1000;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var q=parts[i];
+      q.y+=q.vy; q.x+=Math.sin(t*q.sw+q.ph)*0.35;
+      if(q.y>H+12){parts[i]=spawn(false);parts[i].x=Math.random()*W;continue;}
+      if(q.x>W+12)q.x=-10; if(q.x<-12)q.x=W+10;
+      var tw=0.55+0.45*Math.sin(t*1.7+q.ph*3);
+      ctx.beginPath();
+      ctx.arc(q.x%(W+24),q.y,q.r,0,Math.PI*2);
+      ctx.fillStyle=q.gold?'rgba(216,178,106,'+(q.a*tw).toFixed(3)+')'
+                           :'rgba(243,234,216,'+(q.a*0.7*tw).toFixed(3)+')';
+      ctx.fill();
+    }
+  })(t0);
+
+  /* ---------- header state ---------- */
+  var header=document.getElementById('siteHeader');
+  function onScroll(){header.classList.toggle('scrolled',window.scrollY>60);}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* ---------- reserve ---------- */
+  var qty=1, PRICE=14;
+  var qEl=document.getElementById('qty'), tEl=document.getElementById('total');
+  function sync(){qEl.textContent=qty;tEl.textContent='€'+(qty*PRICE);}
+  document.getElementById('plus').addEventListener('click',function(){qty=Math.min(24,qty+1);sync();});
+  document.getElementById('minus').addEventListener('click',function(){qty=Math.max(1,qty-1);sync();});
+  document.getElementById('reserveBtn').addEventListener('click',function(){
+    document.getElementById('confirmText').innerHTML=
+      qty+(qty===1?' croissant':' croissants')+' · €'+(qty*PRICE)+
+      '<br>Boxed by hand and waiting from noon tomorrow<br>at 12 Rue de Sévigné. Joyeux Noël.';
+    document.getElementById('orderForm').style.display='none';
+    document.getElementById('confirm').style.display='block';
+    if(window.MaisonBasket) window.MaisonBasket.add('Pistachio & Raspberry',14,qty,
+      document.querySelector('#reserve .frame-img img'),null);
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    document.getElementById('confirm').style.display='none';
+    document.getElementById('orderForm').style.display='block';
+  });
+  sync();
+
+  /* ---------- newsletter (front-end confirmation) ---------- */
+  var form=document.getElementById('newsForm'), email=document.getElementById('newsEmail'),
+      msg=document.getElementById('newsMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+      msg.textContent='Cette adresse semble incomplète — vérifiez-la, s\u2019il vous plaît.';
+      msg.classList.add('err'); email.focus(); return;
+    }
+    msg.classList.remove('err');
+    msg.textContent='Merci — vous êtes sur la liste. La première lettre arrive avec la prochaine saison.';
+    form.reset();
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var basketBtn=document.getElementById('basketBtn'),
+      countEl=document.getElementById('basketCount'),
+      drawer=document.getElementById('drawer'),
+      scrim=document.getElementById('scrimBasket'),
+      itemsEl=document.getElementById('drawerItems'),
+      emptyEl=document.getElementById('drawerEmpty'),
+      footEl=document.getElementById('drawerFoot'),
+      subEl=document.getElementById('drawerSub'),
+      totalEl=document.getElementById('drawerTotal'),
+      doneEl=document.getElementById('checkoutDone'),
+      bodyEl=document.getElementById('drawerBody');
+  var items=[]; /* {name,price,qty,img} */
+
+  function totals(){
+    var c=0,s=0;
+    items.forEach(function(it){c+=it.qty;s+=it.qty*it.price;});
+    return {count:c,sum:s};
+  }
+  function render(){
+    var t=totals();
+    countEl.textContent=t.count;
+    countEl.classList.toggle('show',t.count>0);
+    emptyEl.style.display=items.length?'none':'block';
+    footEl.hidden=!items.length;
+    subEl.textContent='€'+t.sum;
+    totalEl.textContent='€'+t.sum;
+    itemsEl.innerHTML=items.map(function(it,i){
+      return '<div class="bitem"><img src="'+it.img+'" alt="">'
+        +'<div><h4>'+it.name+'</h4><div class="unit">€'+it.price+' each</div>'
+        +'<div class="bqty"><button type="button" data-act="dec" data-i="'+i+'" aria-label="One fewer">−</button>'
+        +'<b>'+it.qty+'</b>'
+        +'<button type="button" data-act="inc" data-i="'+i+'" aria-label="One more">+</button></div></div>'
+        +'<div class="line"><b>€'+(it.qty*it.price)+'</b>'
+        +'<button type="button" class="remove" data-act="rm" data-i="'+i+'">Remove</button></div></div>';
+    }).join('');
+  }
+  function openDrawer(){
+    drawer.classList.add('open');scrim.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');scrim.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    setTimeout(function(){
+      if(!drawer.classList.contains('open')){
+        doneEl.hidden=true;bodyEl.style.display='';render();
+      }
+    },540);
+  }
+  basketBtn.addEventListener('click',openDrawer);
+  document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+  scrim.addEventListener('click',closeDrawer);
+  document.getElementById('emptyBrowse').addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+  var vb=document.getElementById('viewBasket');
+  if(vb) vb.addEventListener('click',openDrawer);
+
+  itemsEl.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var it=items[+b.getAttribute('data-i')]; if(!it) return;
+    var act=b.getAttribute('data-act');
+    if(act==='inc') it.qty=Math.min(24,it.qty+1);
+    if(act==='dec') it.qty=Math.max(1,it.qty-1);
+    if(act==='rm') items.splice(items.indexOf(it),1);
+    render();
+  });
+  document.getElementById('checkoutBtn').addEventListener('click',function(){
+    var t=totals(); if(!t.count) return;
+    document.getElementById('doneText').innerHTML=
+      t.count+(t.count===1?' pastry':' pastries')+' · €'+t.sum+
+      '<br>Boxed by hand and waiting from noon tomorrow<br>at 12 Rue de Sévigné. Joyeux Noël.';
+    items=[];render();
+    bodyEl.style.display='none';footEl.hidden=true;doneEl.hidden=false;
+  });
+  document.getElementById('doneClose').addEventListener('click',closeDrawer);
+
+  function celebrate(){
+    basketBtn.classList.remove('bounce');void basketBtn.offsetWidth;
+    basketBtn.classList.add('bounce');
+    countEl.classList.remove('pop');void countEl.offsetWidth;
+    countEl.classList.add('pop');
+    if(reduced) return;
+    var r=basketBtn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    for(var i=0;i<7;i++){
+      var s=document.createElement('span');s.className='spark';
+      s.style.left=(cx-2.5)+'px';s.style.top=(cy-2.5)+'px';
+      document.body.appendChild(s);
+      var a=(i/7)*Math.PI*2+0.4,d=30+Math.random()*22;
+      s.animate([
+        {transform:'translate(0,0) scale(1)',opacity:1},
+        {transform:'translate('+(Math.cos(a)*d).toFixed(1)+'px,'+(Math.sin(a)*d-12).toFixed(1)+'px) scale(.2)',opacity:0}
+      ],{duration:560,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=(function(el){
+        return function(){el.remove();};
+      })(s);
+    }
+  }
+  function commit(name,price,qty,imgSrc,btn){
+    var found=null;
+    items.forEach(function(it){if(it.name===name)found=it;});
+    if(found) found.qty=Math.min(24,found.qty+qty);
+    else items.push({name:name,price:price,qty:qty,img:imgSrc});
+    render();celebrate();
+    if(btn){
+      var old=btn.textContent;
+      btn.textContent='Ajouté ✓';btn.classList.add('added');
+      setTimeout(function(){btn.textContent=old;btn.classList.remove('added');},1500);
+    }
+  }
+  /* The whole pastry floats up, arcs across and shrinks right into the basket. */
+  function add(name,price,qty,imgEl,btn,thumbSrc){
+    var imgSrc=thumbSrc||(imgEl?(imgEl.currentSrc||imgEl.src):'assets/festive-finish.webp');
+    if(reduced||!imgEl||!imgEl.animate){commit(name,price,qty,imgSrc,btn);return;}
+    var r=imgEl.getBoundingClientRect(),b=basketBtn.getBoundingClientRect();
+    if(r.width<10||r.bottom<0||r.top>window.innerHeight){commit(name,price,qty,imgSrc,btn);return;}
+    var fly=document.createElement('img');
+    fly.src=imgEl.currentSrc||imgEl.src;fly.alt='';fly.className='fly';
+    fly.style.left=r.left+'px';fly.style.top=r.top+'px';
+    fly.style.width=r.width+'px';fly.style.height=r.height+'px';
+    document.body.appendChild(fly);
+    var dx=(b.left+b.width/2)-(r.left+r.width/2);
+    var dy=(b.top+b.height/2)-(r.top+r.height/2);
+    var endScale=Math.max(24/r.width,0.05);
+    var anim=fly.animate([
+      {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1,borderRadius:'2px',offset:0},
+      {transform:'translate('+(dx*0.32).toFixed(1)+'px,'+(dy*0.42-110).toFixed(1)+'px) scale(.52) rotate(-4deg)',opacity:1,borderRadius:'14px',offset:.45},
+      {transform:'translate('+(dx*0.78).toFixed(1)+'px,'+(dy*0.82-46).toFixed(1)+'px) scale(.2) rotate(3deg)',opacity:.98,borderRadius:'34px',offset:.78},
+      {transform:'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+endScale.toFixed(3)+') rotate(6deg)',opacity:.85,borderRadius:'50%',offset:1}
+    ],{duration:980,easing:'cubic-bezier(.32,.72,.28,1)',fill:'forwards'});
+    anim.onfinish=function(){fly.remove();commit(name,price,qty,imgSrc,btn);};
+  }
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var host=btn.closest('.card')||btn.closest('[data-fly]');
+      var img=host?host.querySelector('img'):null;
+      add(btn.getAttribute('data-name'),+btn.getAttribute('data-price'),1,img,btn,
+          btn.getAttribute('data-img')||null);
+    });
+  });
+  window.MaisonBasket={add:add,open:openDrawer};
+  render();
+
+  /* gentle section reveals */
+  var revealEls=document.querySelectorAll('.reveal');
+  if(reduced||!('IntersectionObserver' in window)){
+    revealEls.forEach(function(el){el.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:0.1,rootMargin:'0px 0px -6% 0px'});
+    revealEls.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
